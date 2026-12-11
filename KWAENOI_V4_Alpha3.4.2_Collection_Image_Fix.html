@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KWAENOI V4.0 Alpha 3.4</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f7;
+      --text: #182230;
+      --text-muted: #5a6778;
+      --border: #e1e6ef;
+      --primary: #38A9ED;
+      --primary-hover: #0284c7;
+      --primary-soft: #E0F2FE;
+      --accent: #f59e0b;
+      --brand-new-bg: #dcfce7;
+      --brand-new-text: #166534;
+      --second-hand-bg: #fef3c7;
+      --second-hand-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06);
+      --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38A9ED, #14b8a6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      gap: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-wrap:focus-within {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    .search-wrap input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-outline.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .badge-count {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Policy Banner */
+    .policy-bar {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 0.84rem;
+      padding: 8px 20px;
+      text-align: center;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    /* Categories Bar */
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .cat-card.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-icon {
+      font-size: 1.35rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .cat-card.active .cat-icon {
+      background: #ffffff;
+    }
+
+    .cat-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .cat-count {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Layout: Filters + Products */
+    .marketplace-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .marketplace-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .filters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 78px;
+    }
+
+    @media (max-width: 900px) {
+      .filters-panel {
+        position: static;
+      }
+    }
+
+    .filter-group {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-group:last-of-type {
+      border-bottom: none;
+      margin-bottom: 10px;
+      padding-bottom: 0;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .pill-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .radio-pill:hover {
+      background: var(--surface-alt);
+    }
+
+    .radio-pill.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .price-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+
+    /* Results Toolbar */
+    .results-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .results-meta {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }/* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-media {
+      position: relative;
+      height: 185px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .condition-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .condition-badge.floating {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .badge-new {
+      background: var(--brand-new-bg);
+      color: var(--brand-new-text);
+    }
+
+    .badge-used {
+      background: var(--second-hand-bg);
+      color: var(--second-hand-text);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .fav-btn.saved {
+      color: #e11d48;
+    }
+
+    .product-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .product-cat {
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-title:hover {
+      color: var(--primary);
+    }
+
+    .product-price {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .product-location {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .product-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .seller-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .seller-mini:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .avatar.lg {
+      width: 68px;
+      height: 68px;
+      font-size: 1.5rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Seller Profile View */
+    .seller-profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .seller-header-left {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .seller-stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      padding: 12px 18px;
+      border-radius: 12px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+      position: relative;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      background: var(--border);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert-danger.show {
+      display: block;
+    }
+
+    .policy-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #182230;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  
+
+/* KWAENOI V3.2 mobile visual layer */
+:root{--primary:#38A9ED!important;--primary-dark:#0369a1!important}body{background:#f5faff!important;padding-bottom:75px} .topbar{background:white!important} .brand{color:#38A9ED!important;font-weight:900!important} .brand-mark{background:#38A9ED!important;color:#E0F2FE!important;border-radius:13px!important} .btn-primary{background:#38A9ED!important;border-color:#38A9ED!important} .product-card{border-radius:17px!important;overflow:hidden} .policy-bar{background:#E0F2FE!important;color:#075985!important} .kw-hero{background:linear-gradient(120deg,#38A9ED,#7DD3FC);color:white;border-radius:22px;padding:24px 20px;margin:18px 0 23px;position:relative;overflow:hidden}.kw-hero:after{content:'K';position:absolute;right:18px;top:-28px;font-size:160px;font-weight:900;color:#ffffff12;pointer-events:none}.kw-hero h1{font-size:27px;margin:0 0 7px}.kw-hero p{margin:0 0 16px;line-height:1.65;font-size:14px}.kw-hero button{background:#E0F2FE;border:0;color:#1e3827;font-weight:800;border-radius:25px;padding:10px 18px}.kw-demo-note{background:#fff8db;border:1px solid #f1df9a;border-radius:12px;padding:11px 14px;margin:12px 0;font-size:13px;color:#665318}.kw-bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e2e8e3;display:flex;justify-content:space-around;padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:50;box-shadow:0 -5px 22px #0000000a}.kw-bottom button{border:0;background:transparent;color:#526257;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;cursor:pointer}.kw-bottom b{font-size:21px;font-weight:500}.kw-bottom .kw-add b{background:#E0F2FE;color:#0369a1;width:46px;height:46px;border-radius:50%;font-size:30px;line-height:43px;margin-top:-23px;box-shadow:0 3px 12px #0002}.kw-panel-backdrop{display:none;position:fixed;inset:0;background:#0008;z-index:120;align-items:flex-end;justify-content:center}.kw-panel-backdrop.open{display:flex}.kw-panel{width:min(100%,520px);background:white;border-radius:22px 22px 0 0;padding:22px;max-height:84vh;overflow:auto;box-shadow:0 -10px 40px #0002}.kw-panel h2{font-size:20px;margin:0 0 12px;color:#0369a1}.kw-panel input,.kw-panel textarea{display:block;width:100%;border:1px solid #d4ddd6;border-radius:12px;padding:12px;margin:9px 0;font:inherit}.kw-panel .kw-action{background:#38A9ED;color:white;border:0;border-radius:12px;padding:11px 16px;font-weight:700}.kw-close{float:right;background:#f1f4f2;border:0;border-radius:50%;height:32px;width:32px;font-size:20px}.kw-chat-bubble{background:#E0F2FE;border-radius:12px;padding:10px;margin:8px 0;max-width:88%;font-size:14px}.kw-chat-bubble.me{margin-left:auto;background:#dbeafe}.kw-pay-warning{border:1px solid #efd89a;background:#fff9e9;border-radius:14px;padding:15px;line-height:1.7}.kw-pay-warning strong{color:#9a4b09}@media(max-width:700px){.topbar-inner{flex-wrap:wrap!important;gap:8px!important}.search-wrap{order:3;flex-basis:100%!important;width:100%!important}.header-actions{margin-left:auto!important}.header-actions .btn{padding:7px!important;font-size:11px!important}.container{padding-left:12px!important;padding-right:12px!important}.kw-hero{margin-top:10px}.filters-panel{display:none}.marketplace-layout{display:block!important}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.categories-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.policy-bar{font-size:11px!important}.modal{max-height:90vh!important}.kw-bottom{display:flex}}
+
+:root{--primary:#38A9ED!important;--primary-soft:#E0F2FE;--surface-alt:#f0f8ff} .brand-mark{color:white!important;background:linear-gradient(145deg,#38A9ED,#7DD3FC)!important}.btn-primary,.kw-action{color:#102f46!important}.cat-icon{background:#E0F2FE!important;color:#1683c4}.cat-icon svg,.kw-bottom svg{width:24px;height:24px}.cat-card{min-width:0;padding:9px;gap:6px}.cat-card>div{min-width:0;overflow-wrap:anywhere}.seller-mini{min-width:0}.seller-mini>span:last-child{overflow-wrap:anywhere}.product-footer{flex-wrap:wrap}.kw-mode{display:flex;gap:8px;margin:10px 0 18px}.kw-mode button{flex:1;border:1px solid #d4e7f4;padding:10px;border-radius:24px;background:white}.kw-mode button.active{background:#38A9ED;color:#102f46;font-weight:700}.kw-hero{color:#103b57}.kw-bottom button{color:#1683c4}.kw-bottom .kw-add b{display:grid;place-items:center}.kw-panel select{width:100%;padding:10px;margin:8px 0}.kw-extra{background:#E0F2FE;padding:12px;border-radius:12px;margin:10px 0}.kw-extra button{margin:5px 0}.kw-demo-note{font-size:12px}.kw-panel h2{color:#075985}.kw-panel .kw-action{margin-top:8px}.kw-hero h1{font-size:23px}.kw-mode{position:relative}.kw-bottom b{display:grid;place-items:center}@media(max-width:700px){.categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.filters-panel{display:block!important;padding:10px}.filters-panel .filter-group:first-child{display:none}.filters-panel .filter-group{margin:5px 0;padding:5px 0}.search-wrap{min-width:0}.product-body{padding:9px}.product-media{height:140px}.header-actions{gap:4px}.kw-hero{padding:16px}.kw-bottom button{min-width:0}}
+
+.categories-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.cat-card{flex-direction:column;text-align:center;justify-content:center;min-height:80px;padding:8px 3px}.cat-count{display:none}.cat-name{font-size:12px}.kw31-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid #e0f2fe}.kw31-row img,.kw31-thumb{width:54px;height:54px;object-fit:cover;border-radius:15px;background:#e0f2fe;display:grid;place-items:center;flex-shrink:0}.kw31-main{flex:1;min-width:0}.kw31-main small{display:block;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kw31-unread{background:#0369a1;color:white;border-radius:20px;padding:2px 8px}.kw31-card{border:1px solid #dbeafe;border-radius:18px;padding:16px;margin:12px 0;background:white}.kw31-cover{height:100px;background:linear-gradient(120deg,#38A9ED,#E0F2FE);border-radius:16px;object-fit:cover;width:100%}.kw31-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.kw31-tabs button{flex:1}.kw31-progress{height:8px;background:#e0f2fe;border-radius:10px;overflow:hidden}.kw31-progress span{display:block;height:100%;background:#38A9ED}.kw-panel [hidden]{display:none!important}
+</style>
+<style>.kw-hero{padding:12px 16px!important;margin:8px 0!important}.kw-hero p{margin-bottom:8px}.kw32-desc{font-size:12px;color:#64748b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.kw32-logo{width:64px;height:64px;border-radius:16px;object-fit:cover}.kw31-cover{object-fit:cover;width:100%}#kw32Shortcuts:not([hidden]){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:12px 0}.kw32-shortcut{flex:0 0 100%;scroll-snap-align:start;background:#e0f2fe;border:1px solid #bae6fd;border-radius:16px;padding:16px;color:#075985;text-align:left}.kw32-shortcut small{display:block}.kw32-shortcut img{width:44px;height:44px;object-fit:cover;float:left;margin-right:12px;border-radius:10px}#kwStoreList,#kw32Mine{grid-template-columns:repeat(2,minmax(0,1fr))}</style><style>#kwChatHistory .kw31-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}</style>
+<style>.kw31-unread{background:#dc2626!important}#contactSellerBtn{color:white!important}</style><style>.condition-badge.floating{left:auto;right:8px;top:8px}.product-media .fav-btn{top:auto;bottom:8px;right:8px}.kw-bottom button{font-size:11px}.kw-bottom b{margin:0!important}</style><style>.kw34-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0}.kw34-photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}.kw34-photo button{font-size:11px;display:block;background:#e0f2fe;border-radius:6px;padding:3px;margin:3px 0;width:100%}.cat-icon{width:100%!important;height:46px!important;overflow:hidden}.cat-icon img{width:100%;height:100%;object-fit:cover;border-radius:8px}.cat-card{overflow:hidden}</style></head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="logoBtn" title="KWAENOI Home">
+        <span class="brand-mark">K</span>
+        <span>KWAENOI</span>
+      </button>
+
+      <div class="search-wrap">
+        <span>🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="วันนี้อยากได้อะไร?"
+          aria-label="Search products"
+        />
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline" id="savedFilterBtn">
+          <span>♥</span>
+          <span>รายการโปรด</span>
+          <span class="badge-count" id="savedCount">0</span>
+        </button>
+        <button type="button" class="btn btn-outline" id="myProfileBtn">
+          <span>👤</span>
+          <span>บัญชีของฉัน</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="openSellModalBtn" hidden style="display:none">
+          <span>+ ลงขาย</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prohibited Items Notice -->
+  <div class="policy-bar">
+    <strong>KWAENOI Marketplace Policy:</strong> Buy and sell <strong>มือหนึ่ง</strong> &amp; <strong>มือสอง</strong> items safely.
+    Listings for <strong>pets, food, or Buddha amulets</strong> are strictly prohibited.
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Seller Profile View (Hidden by default) -->
+    <section id="sellerProfileView" style="display: none;"></section>
+
+    <div class="kw-demo-note">🧪 <strong>KWAENOI V4.0 Alpha 3.4 — ทดลอง</strong> สินค้าและแชตเชื่อมฐานข้อมูลออนไลน์ · ชำระเงินยังเป็นโหมดสาธิต</div><section class="kw-hero"><h1>ทุกสิ่งมีค่า ส่งต่อได้</h1><p>ซื้อขายของใหม่และมือสอง<br>ใกล้บ้าน ทั่วไทย และเตรียมพร้อมสู่ต่างประเทศ</p><button type="button" onclick="document.getElementById('openSellModalBtn').click()">＋ ลงขายสินค้า</button></section>
+    <!-- Marketplace Browse View -->
+    <section id="marketplaceView"><div class="kw-mode" id="kwModes"><button data-mode="all" class="active">ทั้งหมด</button><button data-mode="Brand-New">1 · มือหนึ่ง</button><button data-mode="Second-Hand">2 · มือสอง</button></div>
+      <div class="section-title-row">
+        <h2 class="section-title">หมวดหมู่สินค้า</h2><button class="btn btn-outline" onclick="filterState.category='all';kwSubRefresh();renderCategories();renderProducts()">ทุกหมวด</button>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div><select id="kwBrowseSub" class="input-field" aria-label="หมวดหมู่ย่อย" style="margin-bottom:12px"><option value="">ทุกหมวดหมู่ย่อย</option></select>
+
+      <div class="marketplace-layout">
+        <!-- Filters Sidebar -->
+        <aside class="filters-panel">
+          <div class="filter-group">
+            <span class="filter-label">ประเภทสินค้า</span>
+            <div class="pill-options" id="conditionOptions">
+              <label class="radio-pill selected" data-condition="all">
+                <input type="radio" name="condition" value="all" checked style="display:none;" />
+                <span>ทั้งหมด</span>
+              </label>
+              <label class="radio-pill" data-condition="Brand-New">
+                <input type="radio" name="condition" value="Brand-New" style="display:none;" />
+                <span class="condition-badge badge-new">มือหนึ่ง</span>
+              </label>
+              <label class="radio-pill" data-condition="Second-Hand">
+                <input type="radio" name="condition" value="Second-Hand" style="display:none;" />
+                <span class="condition-badge badge-used">มือสอง</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">ช่วงราคา (บาท)</span>
+            <div class="price-inputs">
+              <input type="number" id="minPriceInput" class="input-field" placeholder="Min ฿" min="0" />
+              <input type="number" id="maxPriceInput" class="input-field" placeholder="Max ฿" min="0" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">จังหวัด</span>
+            <select id="locationSelect" class="input-field">
+              <option value="all">ทุกจังหวัด</option>
+              <option value="Bangkok">Bangkok</option>
+              <option value="Kanchanaburi">Kanchanaburi</option>
+              <option value="Chiang Mai">Chiang Mai</option>
+              <option value="Phuket">Phuket</option>
+              <option value="Chonburi">Chonburi</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn" style="width: 100%;">ล้างตัวกรอง</button>
+        </aside>
+
+        <!-- Product Results -->
+        <div>
+          <div class="results-toolbar">
+            <div class="results-meta" id="resultsMeta">Showing 0 listings</div>
+            <div class="sort-controls">
+              <label for="sortSelect" style="font-size:0.85rem; color:var(--text-muted);">เรียงตาม</label>
+              <select id="sortSelect" class="input-field" style="width:auto;">
+                <option value="newest">ล่าสุด</option>
+                <option value="price-asc">ราคาต่ำไปสูง</option>
+                <option value="price-desc">ราคาสูงไปต่ำ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="detailModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="modal-header">
+        <h3 id="detailModalTitle" style="font-size:1.05rem;">รายละเอียดสินค้า</h3>
+        <button type="button" class="modal-close" id="closeDetailModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Sell Item Modal -->
+  <div class="modal-backdrop" id="sellModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sellModalTitle">
+      <div class="modal-header">
+        <h3 id="sellModalTitle" style="font-size:1.05rem;">ลงขายสินค้า</h3>
+        <button type="button" class="modal-close" id="closeSellModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="policy-box">
+          <strong>⚠️ ข้อห้ามลงประกาศขาย:</strong><br />
+          • ระบุให้ชัดว่าเป็นสินค้ามือหนึ่งหรือมือสอง และแจ้งตำหนิตามจริง<br />
+          • <strong>ห้ามขาย:</strong> พระเครื่อง สัตว์เลี้ยงและสัตว์มีชีวิต อาหารและเครื่องดื่ม สินค้าปลอมและสินค้าละเมิดลิขสิทธิ์ อาวุธ เช่น ปืน กระสุนปืน มีดต่อสู้ ดาบ สนับมือ ฯลฯ และสินค้าผิดกฎหมายทุกประเภท
+        </div>
+
+        <div class="alert-danger" id="sellErrorAlert"></div>
+
+        <form id="sellForm" class="form-grid">
+          <div class="form-group full">
+            <label for="itemTitle">ชื่อสินค้า *</label>
+            <input type="text" id="itemTitle" class="input-field" required placeholder="e.g., iPhone 15 Pro 256GB or Makita Cordless Drill" />
+          </div>
+
+          <div class="form-group">
+            <label for="itemCategory">หมวดหมู่ *</label>
+            <select id="itemCategory" class="input-field" required>
+              <option value="">เลือกหมวดหมู่</option>
+              <option value="Cars and vehicles">รถยนต์และมอเตอร์ไซค์</option>
+              <option value="Mobile phones and electronics">มือถือและอิเล็กทรอนิกส์</option>
+              <option value="Clothing">เสื้อผ้า</option>
+              <option value="Shoes">รองเท้า</option>
+              <option value="Tools and mechanical equipment">เครื่องมือและเครื่องจักร</option>
+              <option value="Home decoration and furniture">บ้านและเฟอร์นิเจอร์</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="kwSub">หมวดหมู่ย่อย</label><select id="kwSub" class="input-field"></select></div><div class="form-group"><label for="itemCondition">ประเภทสินค้า *</label>
+            <select id="itemCondition" class="input-field" required>
+              <option value="">เลือกประเภท</option>
+              <option value="Brand-New">มือหนึ่ง</option>
+              <option value="Second-Hand">มือสอง</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="itemPrice">ราคา (บาท) *</label>
+            <input type="number" id="itemPrice" class="input-field" required min="1" placeholder="e.g., 4500" />
+          </div>
+
+          <div class="form-group">
+            <label for="itemLocation">จังหวัด *</label>
+            <select id="itemLocation" class="input-field" required>
+              <option value="Bangkok">Bangkok</option>
+              <option value="Kanchanaburi">Kanchanaburi</option>
+              <option value="Chiang Mai">Chiang Mai</option>
+              <option value="Phuket">Phuket</option>
+              <option value="Chonburi">Chonburi</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="kwConditionPercent">สภาพสินค้า (%)</label><input type="number" id="kwConditionPercent" class="input-field" min="0" max="100" placeholder="เช่น 95" />
+          </div><div class="form-group">
+            <label for="kwDefects">ตำหนิ / ระยะเวลาที่ใช้</label><input type="text" id="kwDefects" class="input-field" placeholder="เช่น รอยเล็กน้อย ใช้มา 1 ปี" />
+          </div><div class="form-group full">
+            <label for="itemImageFile">รูปสินค้า หรือ URL รูปภาพ</label>
+            <input type="file" id="itemImageFile" accept="image/*" multiple class="input-field" style="margin-bottom:6px;" />
+            <div id="kw34PhotoPreview" class="kw34-photos"></div><small>เลือกได้สูงสุด 4 รูป แตะ “ตั้งเป็นปก” หรือ “ลบ” ก่อนลงขาย</small><input type="url" id="itemImageUrl" class="input-field" placeholder="https://example.com/photo.jpg (leave blank for category illustration)" />
+          </div>
+
+          <div class="form-group full">
+            <label for="itemDescription">รายละเอียด *</label><small>ระบุขนาดจริง (หากมีผลต่อการซื้อ) รุ่น สภาพ และตำหนิให้ชัดเจนค่ะ</small>
+            <textarea id="itemDescription" rows="3" class="input-field" required placeholder="Describe condition details, age, specs, or included accessories..."></textarea>
+          </div>
+
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:10px; margin-top:6px;">
+            <button type="button" class="btn btn-outline" id="cancelSellBtn">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary">ลงประกาศ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div><script>
+    // 1. Categories Configuration
+    const CATEGORIES = [
+      { id: "all", name: "ทุกหมวดหมู่", icon: "🛍️" },
+      { id: "Cars and vehicles", name: "รถยนต์และมอเตอร์ไซค์", icon: "🚗" },
+      { id: "Mobile phones and electronics", name: "มือถือและอิเล็กทรอนิกส์", icon: "📱" },
+      { id: "Clothing", name: "เสื้อผ้า", icon: "👕" },
+      { id: "Shoes", name: "รองเท้า", icon: "👟" },
+      { id: "Tools and mechanical equipment", name: "เครื่องมือและเครื่องจักร", icon: "🛠️" },
+      { id: "Home decoration and furniture", name: "บ้านและเฟอร์นิเจอร์", icon: "🛋️" }
+    ];
+
+    // 2. Sellers Directory
+    const SELLERS = {
+      "seller-niran": {
+        id: "seller-niran",
+        name: "Niran Auto & Gear",
+        initials: "NA",
+        location: "Kanchanaburi",
+        joined: "March 2023",
+        rating: 4.9,
+        reviews: 68,
+        verified: true,
+        bio: "Trusted local dealer in Kanchanaburi offering inspected second-hand vehicles and genuine workshop tools."
+      },
+      "seller-ploy": {
+        id: "seller-ploy",
+        name: "Ploy Tech & Studio",
+        initials: "PT",
+        location: "Bangkok",
+        joined: "January 2024",
+        rating: 4.8,
+        reviews: 112,
+        verified: true,
+        bio: "Selling brand-new sealed electronics, refurbished smartphones, and minimalist home decor."
+      },
+      "seller-kitt": {
+        id: "seller-kitt",
+        name: "Kitt Streetwear",
+        initials: "KS",
+        location: "Chiang Mai",
+        joined: "August 2023",
+        rating: 4.7,
+        reviews: 45,
+        verified: true,
+        bio: "Curated brand-new and clean second-hand jackets, denim, and authentic sneakers."
+      },
+      "seller-somchai": {
+        id: "seller-somchai",
+        name: "Somchai Workshop",
+        initials: "SW",
+        location: "Chonburi",
+        joined: "November 2022",
+        rating: 4.9,
+        reviews: 91,
+        verified: true,
+        bio: "Industrial & DIY mechanical equipment, power tools, and sturdy solid-wood furniture."
+      },
+      "seller-you": {
+        id: "seller-you",
+        name: "You (My KWAENOI Shop)",
+        initials: "ME",
+        location: "Bangkok",
+        joined: "December 2026",
+        rating: 5.0,
+        reviews: 1,
+        verified: true,
+        bio: "Your personal KWAENOI seller profile. Any new items you publish appear here."
+      }
+    };
+
+    // Helper: Generate clean SVG fallback image per category (escaped safely for HTML attributes)
+    function getCategoryFallbackSvg(category, label) {
+      const icons = {
+        "Cars and vehicles": "🚗",
+        "Mobile phones and electronics": "📱",
+        "Clothing": "👕",
+        "Shoes": "👟",
+        "Tools and mechanical equipment": "🛠️",
+        "Home decoration and furniture": "🛋️"
+      };
+      const icon = icons[category] || "📦";
+      const safeText = escapeHTML((label || category).slice(0, 26));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E0F2FE"/>
+            <stop offset="100%" stop-color="#eef2f7"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="400" fill="url(#g)"/>
+        <text x="50%" y="46%" font-size="78" text-anchor="middle" dominant-baseline="middle">${icon}</text>
+        <text x="50%" y="70%" font-family="sans-serif" font-size="22" font-weight="600" fill="#334155" text-anchor="middle">${safeText}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg).replace(/'/g, "%27");
+    }
+
+    // 3. Initial Sample Products
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p-101",
+        title: "2020 Honda Civic 1.8 EL — Clean Service History",
+        category: "Cars and vehicles",
+        condition: "Second-Hand",
+        price: 589000,
+        location: "Kanchanaburi",
+        sellerId: "seller-niran",
+        createdAt: 1733700000000,
+        image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
+        description: "Well-maintained second-hand sedan, 54,000 km mileage, single owner, full dealer service book, no flood or accident history."
+      },
+      {
+        id: "p-102",
+        title: "iPhone 15 Pro 256GB Natural Titanium (Sealed Box)",
+        category: "Mobile phones and electronics",
+        condition: "Brand-New",
+        price: 36900,
+        location: "Bangkok",
+        sellerId: "seller-ploy",
+        createdAt: 1733690000000,
+        image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80",
+        description: "100% Brand-New factory sealed TH model with official 1-year warranty. Ready for pickup in Bangkok or insured express shipping."
+      },
+      {
+        id: "p-103",
+        title: "Heavyweight Vintage Washed Denim Jacket",
+        category: "Clothing",
+        condition: "Second-Hand",
+        price: 1250,
+        location: "Chiang Mai",
+        sellerId: "seller-kitt",
+        createdAt: 1733680000000,
+        image: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=800&q=80",
+        description: "Size L. Gently worn second-hand denim jacket, freshly laundered, zero tears or stains, natural fade."
+      },
+      {
+        id: "p-104",
+        title: "Running Sneakers Air Pro — Size EU 42 (Unworn)",
+        category: "Shoes",
+        condition: "Brand-New",
+        price: 3490,
+        location: "Chiang Mai",
+        sellerId: "seller-kitt",
+        createdAt: 1733670000000,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        description: "Brand-new unworn running shoes in original box with tags attached. Breathable mesh upper and cushioned sole."
+      },
+      {
+        id: "p-105",
+        title: "18V Brushless Cordless Impact Drill Kit (2 Batteries)",
+        category: "Tools and mechanical equipment",
+        condition: "Brand-New",
+        price: 4200,
+        location: "Chonburi",
+        sellerId: "seller-somchai",
+        createdAt: 1733660000000,
+        image: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80",
+        description: "Brand-new heavy-duty cordless drill kit complete with 2x 4.0Ah batteries, fast charger, and hard carrying case."
+      },
+      {
+        id: "p-106",
+        title: "Nordic Solid Oak 3-Seater Sofa & Cushions",
+        category: "Home decoration and furniture",
+        condition: "Second-Hand",
+        price: 9800,
+        location: "Bangkok",
+        sellerId: "seller-ploy",
+        createdAt: 1733650000000,
+        image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
+        description: "Clean second-hand minimalist oak frame sofa with removable linen covers. Used for 10 months in a smoke-free apartment."
+      },
+      {
+        id: "p-107",
+        title: "2023 Yamaha NMAX 155 ABS — Only 3,200 km",
+        category: "Cars and vehicles",
+        condition: "Second-Hand",
+        price: 74500,
+        location: "Phuket",
+        sellerId: "seller-niran",
+        createdAt: 1733640000000,
+        image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80",
+        description: "Like-new second-hand scooter, green book ready to transfer, smart key included, recently serviced."
+      },
+      {
+        id: "p-108",
+        title: "Sony WH-1000XM5 Wireless Noise Canceling Headphones",
+        category: "Mobile phones and electronics",
+        condition: "Second-Hand",
+        price: 7900,
+        location: "Bangkok",
+        sellerId: "seller-ploy",
+        createdAt: 1733630000000,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        description: "Second-hand in 95% mint condition. Includes original carrying case and charging cable. Battery holds 28+ hours."
+      },
+      {
+        id: "p-109",
+        title: "142-Piece Chrome Vanadium Mechanic Socket & Wrench Set",
+        category: "Tools and mechanical equipment",
+        condition: "Second-Hand",
+        price: 2650,
+        location: "Chonburi",
+        sellerId: "seller-somchai",
+        createdAt: 1733620000000,
+        image: "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=800&q=80",
+        description: "Complete second-hand mechanic toolbox set. All ratchets and sockets verified intact with light workshop wear."
+      },
+      {
+        id: "p-110",
+        title: "Warm Ceramic Table Lamp with Linen Shade",
+        category: "Home decoration and furniture",
+        condition: "Brand-New",
+        price: 1190,
+        location: "Kanchanaburi",
+        sellerId: "seller-niran",
+        createdAt: 1733610000000,
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+        description: "Brand-new handcrafted ceramic bedside lamp with warm LED bulb included."
+      },
+      {
+        id: "p-111",
+        title: "100% Linen Breathable Resort Shirt (White, Size M)",
+        category: "Clothing",
+        condition: "Brand-New",
+        price: 890,
+        location: "Phuket",
+        sellerId: "seller-kitt",
+        createdAt: 1733600000000,
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+        description: "Brand-new with tags. Lightweight summer linen shirt ideal for tropical weather."
+      },
+      {
+        id: "p-112",
+        title: "Classic Leather Chelsea Boots — EU 41",
+        category: "Shoes",
+        condition: "Second-Hand",
+        price: 1850,
+        location: "Bangkok",
+        sellerId: "seller-kitt",
+        createdAt: 1733590000000,
+        image: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=80",
+        description: "Worn twice indoors. Second-hand genuine leather boots with minimal sole wear."
+      }
+    ];
+
+    // 4. State & Storage
+    const STORAGE_KEY_PRODUCTS = "kwaenoi_products_v1";
+    const STORAGE_KEY_SAVED = "kwaenoi_saved_v1";
+
+    let products = [];
+    let savedIds = loadSaved();
+    let uploadedImageDataUrl = "";
+
+    const filterState = {
+      search: "",
+      category: "all",
+      condition: "all",
+      minPrice: "",
+      maxPrice: "",
+      location: "all",
+      sort: "newest",
+      savedOnly: false,
+      activeSellerId: null
+    };
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...DEFAULT_PRODUCTS];
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+      } catch (e) {}
+    }
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SAVED);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(savedIds));
+      } catch (e) {}
+    }
+
+    // 5. Security & Helpers
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatPrice(num) {
+      return "฿" + Number(num).toLocaleString("en-US");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // 6. Prohibited Items Moderation (Pets, Food, Buddha Amulets)
+    function checkProhibitedListing(title, description) {
+      const text = `${title} ${description}`.toLowerCase();
+
+      const rules = [
+        {
+          category: "Pets / Live Animals",
+          en: /\b(pet|pets|dog|dogs|puppy|puppies|cat|cats|kitten|kittens|hamster|rabbit|bunny|parrot|bird|aquarium fish|goldfish|betta|turtle|tortoise|reptile|snake|lizard|livestock)\b/i,
+          th: /(สัตว์เลี้ยง|ลูกสุนัข|สุนัข|หมา|ลูกแมว|แมว|กระต่าย|นกแก้ว|แฮมสเตอร์|ปลากัด|ปลาสวยงาม|เต่า)/i
+        },
+        {
+          category: "Food & Beverages",
+          en: /\b(food|foods|seafood|snack|snacks|meal|meals|beverage|drink|drinks|fruit|fruits|vegetable|vegetables|bakery|cake|pastry|coffee|tea|grocery|groceries|noodle|noodles|rice|meat|pork|beef|chicken meat|chocolate|candy|dessert)\b/i,
+          th: /(อาหาร|ของกิน|ขนม|เครื่องดื่ม|ผลไม้|ผักสด|เบเกอรี่|เค้ก|กาแฟ|ชาไทย|เนื้อสัตว์|อาหารทะเล|กับข้าว)/i
+        },
+        {
+          category: "Buddha Amulets & Sacred Talismans",
+          en: /\b(buddha|amulet|amulets|talisman|talismans|takrut|sacred charm|phra khrueang|phra somdej|relic)\b/i,
+          th: /(พระเครื่อง|พระบูชา|พระสมเด็จ|พระกรุ|เครื่องราง|วัตถุมงคล|ตะกรุด|ผ้ายันต์|ลูกอมมหาอุด|กุมารทอง)/i
+        }
+      ];
+
+      for (const rule of rules) {
+        if (rule.en.test(text) || rule.th.test(text)) {
+          return rule.category;
+        }
+      }
+      return null;
+    }
+
+    // 7. Rendering Categories
+    function kw33Cat(p){if(p.category==='Shoes'||p.category==='Jewelry')return 'Clothing';if(p.subcategory==='ของเล่นเด็ก'||p.subcategory==='เสื้อเด็ก')return 'Baby';return p.category;}function kw33Sub(p){if(p.category==='Shoes')return 'รองเท้า';if(p.category==='Jewelry')return p.subcategory==='นาฬิกา'?'นาฬิกา':'เครื่องประดับ';return ({'มือถือ':'สมาร์ทโฟน','สมาร์ตวอทช์':'สมาร์ทวอทช์','เสื้อผู้ชาย':'เสื้อผ้า','เสื้อผู้หญิง':'เสื้อผ้า','เดรส':'เสื้อผ้า','แจ็กเก็ต':'เสื้อผ้า','เสื้อเด็ก':'เสื้อผ้าเด็ก','รองเท้าผู้ชาย':'รองเท้า','รองเท้าผู้หญิง':'รองเท้า','รองเท้ากีฬา':'รองเท้า','แว่นตา':'เครื่องประดับ','ไดร์เป่าผม':'อุปกรณ์เสริมสวย','เครื่องหนีบผม':'อุปกรณ์เสริมสวย','อุปกรณ์ร้านเสริมสวย':'อุปกรณ์เสริมสวย','เครื่องใช้ในครัว':'อุปกรณ์ครัว','รถไถ':'ยานพาหนะ'})[p.subcategory]||p.subcategory;}
+function renderCategories() {
+      const container = document.getElementById("categoriesGrid");
+      container.innerHTML = CATEGORIES.filter(c=>!['all','Other'].includes(c.id)).map((cat) => {
+        const count =
+          cat.id === "all"
+            ? products.length
+            : products.filter((p) => (kw33Cat(p) === cat.id)).length;
+        const activeClass = filterState.category === cat.id ? "active" : "";
+        return `
+          <button type="button" class="cat-card ${activeClass}" data-cat="${escapeHTML(cat.id)}">
+            <span class="cat-icon">${cat.icon}</span>
+            <div>
+              <div class="cat-name">${escapeHTML(cat.name)}</div>
+              <div class="cat-count">${count} ${count === 1 ? "item" : "items"}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".cat-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterState.category = btn.dataset.cat;
+          if(window.kwSubRefresh) window.kwSubRefresh();
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    // 8. Filtering & Sorting Products
+    function getFilteredProducts() {
+      let list = products.filter(p => !p.status || p.status === "active");
+
+      if (document.getElementById("kwBrowseSub")?.value) list=list.filter(p=>kw33Sub(p)===document.getElementById("kwBrowseSub").value);
+      if (filterState.savedOnly) {
+        list = list.filter((p) => savedIds.includes(p.id));
+      }
+      if (filterState.category !== "all") {
+        list = list.filter((p) => (kw33Cat(p) === filterState.category));
+      }
+      if (filterState.condition !== "all") {
+        list = list.filter((p) => p.condition === filterState.condition);
+      }
+      if (filterState.location !== "all") {
+        list = list.filter((p) => p.location === filterState.location);
+      }
+      if (filterState.minPrice !== "") {
+        const min = Number(filterState.minPrice);
+        if (!Number.isNaN(min)) list = list.filter((p) => p.price >= min);
+      }
+      if (filterState.maxPrice !== "") {
+        const max = Number(filterState.maxPrice);
+        if (!Number.isNaN(max)) list = list.filter((p) => p.price <= max);
+      }
+      if (filterState.search.trim() !== "") {
+        const q = filterState.search.trim().toLowerCase();
+        list = list.filter((p) => {
+          const sellerName = (SELLERS[p.storeId || p.sellerId]?.name || "").toLowerCase();
+          return (
+            p.title.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.condition.toLowerCase().includes(q) ||
+            p.location.toLowerCase().includes(q) ||
+            sellerName.includes(q)
+          );
+        });
+      }
+
+      if (filterState.sort === "price-asc") {
+        list.sort((a, b) => a.price - b.price);
+      } else if (filterState.sort === "price-desc") {
+        list.sort((a, b) => b.price - a.price);
+      } else {
+        list.sort((a, b) => b.createdAt - a.createdAt);
+      }
+
+      return list;
+    }// 9. Product Card HTML Generator
+    function createProductCardHTML(p) {
+      const seller = SELLERS[p.storeId || p.sellerId] || SELLERS[p.sellerId] || SELLERS["seller-you"];
+      const isNew = p.condition === "Brand-New";
+      const isSaved = savedIds.includes(p.id);
+      const fallback = getCategoryFallbackSvg(p.category, p.title);
+
+      return `
+        <article class="product-card">
+          <div class="product-media" data-open-detail="${escapeHTML(p.id)}">
+            <img
+              src="${escapeHTML(p.image || fallback)}"
+              alt="${escapeHTML(p.title)}"
+              onerror="this.onerror=null;this.src='${fallback}';"
+            />
+            <span class="condition-badge floating ${isNew ? "badge-new" : "badge-used"}">
+              ${isNew ? "1" : "2"}
+            </span>
+            <button
+              type="button"
+              class="fav-btn ${isSaved ? "saved" : ""}"
+              data-toggle-save="${escapeHTML(p.id)}"
+              title="${isSaved ? "Remove from Saved" : "Save item"}"
+            >
+              ${isSaved ? "♥" : "♡"}
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${escapeHTML(CATEGORIES.find(c=>c.id===p.category)?.name || p.category)}</div>
+            <h3 class="product-title" data-open-detail="${escapeHTML(p.id)}">${escapeHTML(p.title)}</h3>
+            <div class="product-price">${formatPrice(p.price)}</div>
+            <div class="product-location">📍 ${escapeHTML(p.location)}</div>${p.percent!=null?`<div class="product-cat">สภาพสินค้า ${escapeHTML(String(p.percent))}%</div>`:""}<div class="kw32-desc">${escapeHTML(p.description||"")}</div>
+            <div class="product-footer">
+              <button type="button" class="seller-mini" data-open-seller="${escapeHTML(seller.id)}" title="View seller profile">
+                <span class="avatar">${escapeHTML(seller.initials)}</span>
+                <span>${escapeHTML(seller.name)}</span>
+              </button>
+              <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" data-open-detail="${escapeHTML(p.id)}">
+                View
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindProductCardEvents(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll("[data-open-detail]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("[data-toggle-save]")) return;
+          openProductDetail(el.dataset.openDetail);
+        });
+      });
+
+      rootEl.querySelectorAll("[data-toggle-save]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleSave(btn.dataset.toggleSave);
+        });
+      });
+
+      rootEl.querySelectorAll("[data-open-seller]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openSellerProfile(btn.dataset.openSeller);
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const meta = document.getElementById("resultsMeta");
+      const list = getFilteredProducts();
+
+      const catLabel = CATEGORIES.find(c=>c.id===filterState.category)?.name || filterState.category;
+      meta.innerHTML = `พบ <strong>${list.length}</strong> รายการใน <strong>${escapeHTML(catLabel)}</strong>${filterState.savedOnly ? " (รายการโปรด)" : ""}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🔎</div>
+            <h3 style="color:var(--text); margin-bottom:6px;">No matching listings found</h3>
+            <p style="margin-bottom:14px;">Try adjusting your search keywords, category, condition, or price filters.</p>
+            <button type="button" class="btn btn-primary" id="emptyResetBtn">Clear Filters</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("emptyResetBtn");
+        if (resetBtn) resetBtn.addEventListener("click", resetFilters);
+        return;
+      }
+
+      grid.innerHTML = list.map(createProductCardHTML).join("");
+      bindProductCardEvents(grid);
+    }
+
+    function updateSavedCount() {
+      document.getElementById("savedCount").textContent = savedIds.length;
+    }
+
+    function toggleSave(productId) {
+      if (savedIds.includes(productId)) {
+        savedIds = savedIds.filter((id) => id !== productId);
+        showToast("Removed from saved items");
+      } else {
+        savedIds.push(productId);
+        showToast("Saved to your wishlist ♥");
+      }
+      persistSaved();
+      updateSavedCount();
+      renderProducts();
+      if (filterState.activeSellerId) {
+        renderSellerProfileContent(filterState.activeSellerId);
+      }
+    }
+
+    // 10. Product Detail Modal
+    function openProductDetail(productId) {
+      const p = products.find((item) => item.id === productId);
+      if (!p) return;
+
+      const seller = SELLERS[p.storeId || p.sellerId] || SELLERS[p.sellerId] || SELLERS["seller-you"];
+      const isNew = p.condition === "Brand-New";
+      const isSaved = savedIds.includes(p.id);
+      const fallback = getCategoryFallbackSvg(p.category, p.title);
+
+      const body = document.getElementById("detailModalBody");
+      body.innerHTML = `
+        <div class="detail-grid">
+          <div>
+            <img
+              class="detail-img"
+              src="${escapeHTML(p.image || fallback)}"
+              alt="${escapeHTML(p.title)}"
+              onerror="this.onerror=null;this.src='${fallback}';"
+            />
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="condition-badge ${isNew ? "badge-new" : "badge-used"}">
+                ${isNew ? "มือหนึ่ง" : "มือสอง"}
+              </span>
+              <span style="font-size:0.82rem; color:var(--primary); font-weight:600;">${escapeHTML(CATEGORIES.find(c=>c.id===p.category)?.name || p.category)}</span>
+            </div>
+
+            <h2 style="font-size:1.25rem; line-height:1.3;">${escapeHTML(p.title)}</h2>
+            <div style="font-size:1.5rem; font-weight:800; color:var(--primary);">${formatPrice(p.price)}</div>
+            <div style="font-size:0.86rem; color:var(--text-muted);">📍 Location: ${escapeHTML(p.location)}</div>
+
+            <p style="font-size:0.92rem; color:var(--text); background:var(--surface-alt); padding:12px; border-radius:10px;">
+              ${escapeHTML(p.description)}
+            </p>
+
+            <div style="border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="avatar">${escapeHTML(seller.initials)}</span>
+                <div>
+                  <div style="font-weight:700; font-size:0.92rem;">${escapeHTML(seller.name)}</div>
+                  <div style="font-size:0.78rem; color:var(--text-muted);">${seller.reviews ? `★ ${seller.rating} (${seller.reviews} รีวิว)` : "ยังไม่มีรีวิว"} • ${escapeHTML(seller.location)}</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline" id="detailSellerBtn" style="font-size:0.8rem; padding:6px 10px;">ดูผู้ขาย</button>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:auto; padding-top:6px;">
+              <button type="button" class="btn btn-primary" id="contactSellerBtn" style="flex:1;">แชตกับผู้ขาย</button>
+              <button type="button" class="btn btn-outline" id="detailSaveBtn">${isSaved ? "♥ บันทึกแล้ว" : "♡ บันทึก"}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("detailSellerBtn").addEventListener("click", () => {
+        closeModal("detailModalBackdrop");
+        openSellerProfile(seller.id);
+      });
+
+      document.getElementById("contactSellerBtn").addEventListener("click", () => {
+        window.kwContact?.(p);
+      });
+
+      document.getElementById("detailSaveBtn").addEventListener("click", () => {
+        toggleSave(p.id);
+        openProductDetail(p.id);
+      });
+
+      openModal("detailModalBackdrop");
+    }
+
+    // 11. Individual Seller Profile View
+    function openSellerProfile(sellerId) {
+      filterState.activeSellerId = sellerId;
+      document.getElementById("marketplaceView").style.display = "none";
+      document.getElementById("sellerProfileView").style.display = "block";
+      renderSellerProfileContent(sellerId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeSellerProfile() {
+      filterState.activeSellerId = null;
+      document.getElementById("sellerProfileView").style.display = "none";
+      document.getElementById("marketplaceView").style.display = "block";
+    }
+
+    function renderSellerProfileContent(sellerId) {
+      const seller = SELLERS[sellerId];
+      if (!seller) return;
+
+      const sellerProducts = products
+        .filter((p) => p.sellerId === sellerId)
+        .sort((a, b) => b.createdAt - a.createdAt);
+
+      const brandNewCount = sellerProducts.filter((p) => p.condition === "Brand-New").length;
+      const secondHandCount = sellerProducts.filter((p) => p.condition === "Second-Hand").length;
+
+      const view = document.getElementById("sellerProfileView");
+      view.innerHTML = `
+        <div style="margin-bottom:14px;">
+          <button type="button" class="btn btn-outline" id="backToMarketBtn">← Back to KWAENOI Marketplace</button>
+        </div>
+
+        <div class="seller-profile-card">
+          <div class="seller-header-left">
+            <span class="avatar lg">${escapeHTML(seller.initials)}</span>
+            <div>
+              <h2 style="font-size:1.35rem; display:flex; align-items:center; flex-wrap:wrap;">
+                ${escapeHTML(seller.name)}
+                ${seller.verified ? '<span class="verified-pill">ผู้ขายตัวอย่าง</span>' : ""}
+              </h2>
+              <div style="font-size:0.86rem; color:var(--text-muted); margin:4px 0 8px;">
+                📍 ${escapeHTML(seller.location)} • Member since ${escapeHTML(seller.joined)}
+              </div>
+              <p style="font-size:0.92rem; max-width:560px;">${escapeHTML(seller.bio)}</p>
+            </div>
+          </div>
+
+          <div class="seller-stats">
+            <div class="stat-box">
+              <strong>★ ${seller.rating}</strong>
+              <span>${seller.reviews} Reviews</span>
+            </div>
+            <div class="stat-box">
+              <strong>${sellerProducts.length}</strong>
+              <span>Active Listings</span>
+            </div>
+            <div class="stat-box">
+              <strong>${brandNewCount} / ${secondHandCount}</strong>
+              <span>New / Second-Hand</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title-row">
+          <h3 class="section-title">Listings by ${escapeHTML(seller.name)} (${sellerProducts.length})</h3>
+        </div>
+
+        <div class="product-grid" id="sellerProductGrid">
+          ${
+            sellerProducts.length > 0
+              ? sellerProducts.map(createProductCardHTML).join("")
+              : `<div class="empty-state" style="grid-column:1/-1;">
+                   <p style="margin-bottom:12px;">No active listings from this seller yet.</p>
+                   <button type="button" class="btn btn-primary" id="sellerPostBtn">+ Post Your First Item</button>
+                 </div>`
+          }
+        </div>
+      `;
+
+      document.getElementById("backToMarketBtn").addEventListener("click", closeSellerProfile);
+      const sellerPostBtn = document.getElementById("sellerPostBtn");
+      if (sellerPostBtn) {
+        sellerPostBtn.addEventListener("click", openSellModal);
+      }
+      bindProductCardEvents(document.getElementById("sellerProductGrid"));
+    }
+
+    // 12. Modal Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openSellModal() {
+      document.getElementById("sellErrorAlert").classList.remove("show");
+      openModal("sellModalBackdrop");
+    }
+
+    function resetFilters() {
+      filterState.search = "";
+      filterState.category = "all";
+      filterState.condition = "all";
+      filterState.minPrice = "";
+      filterState.maxPrice = "";
+      filterState.location = "all";
+      filterState.sort = "newest";
+      filterState.savedOnly = false;
+
+      document.getElementById("searchInput").value = "";
+      document.getElementById("minPriceInput").value = "";
+      document.getElementById("maxPriceInput").value = "";
+      document.getElementById("locationSelect").value = "all";
+      document.getElementById("sortSelect").value = "newest";
+      document.getElementById("savedFilterBtn").classList.remove("active");
+
+      document.querySelectorAll("#conditionOptions .radio-pill").forEach((pill) => {
+        const isAll = pill.dataset.condition === "all";
+        pill.classList.toggle("selected", isAll);
+        const radio = pill.querySelector('input[type="radio"]');
+        if (radio) radio.checked = isAll;
+      });
+
+      renderCategories();
+      renderProducts();
+    }
+
+    // 13. Event Wiring
+    document.getElementById("logoBtn").addEventListener("click", () => {
+      closeSellerProfile();
+      resetFilters();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      if (filterState.activeSellerId) closeSellerProfile();
+      filterState.search = e.target.value;
+      renderProducts();
+    });
+
+    document.querySelectorAll('#conditionOptions input[type="radio"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        filterState.condition = radio.value;
+        document.querySelectorAll("#conditionOptions .radio-pill").forEach((pill) => {
+          pill.classList.toggle("selected", pill.dataset.condition === radio.value);
+        });
+        renderProducts();
+      });
+    });
+
+    document.getElementById("minPriceInput").addEventListener("input", (e) => {
+      filterState.minPrice = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("maxPriceInput").addEventListener("input", (e) => {
+      filterState.maxPrice = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("locationSelect").addEventListener("change", (e) => {
+      filterState.location = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      filterState.sort = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+
+    document.getElementById("savedFilterBtn").addEventListener("click", () => {
+      if (filterState.activeSellerId) closeSellerProfile();
+      filterState.savedOnly = !filterState.savedOnly;
+      document.getElementById("savedFilterBtn").classList.toggle("active", filterState.savedOnly);
+      renderProducts();
+    });
+
+    document.getElementById("myProfileBtn").addEventListener("click", () => {
+      openSellerProfile("seller-you");
+    });
+
+    document.getElementById("openSellModalBtn").addEventListener("click", openSellModal);
+
+    document.getElementById("closeDetailModal").addEventListener("click", () => closeModal("detailModalBackdrop"));
+    document.getElementById("closeSellModal").addEventListener("click", () => closeModal("sellModalBackdrop"));
+    document.getElementById("cancelSellBtn").addEventListener("click", () => {
+      document.getElementById("sellForm").reset();
+      document.getElementById("sellErrorAlert").classList.remove("show");
+      uploadedImageDataUrl = "";
+      closeModal("sellModalBackdrop");
+    });
+
+    ["detailModalBackdrop", "sellModalBackdrop"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("detailModalBackdrop");
+        closeModal("sellModalBackdrop");
+      }
+    });
+
+    // Handle Image Upload Preview for New Listing
+    document.getElementById("itemImageFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        uploadedImageDataUrl = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedImageDataUrl = reader.result;
+      };
+      reader.onerror = () => {
+        uploadedImageDataUrl = "";
+        showToast("Could not read image file.");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Handle Sell Form Submission
+    // Initialize App
+    updateSavedCount();
+    renderCategories();
+    renderProducts();
+  </script>
+<nav class="kw-bottom" aria-label="เมนูหลัก"><button id="kwHome"><b>⌂</b>หน้าแรก</button><button id="kwCategories"><b>▦</b>หมวดหมู่</button><button id="kwSell"><b>♙</b>บัญชีของฉัน</button><button id="kwChat"><b>☏</b>แชต</button><button id="kwAccount"><b>♙</b>ร้านค้าของฉัน</button></nav>
+<div class="kw-panel-backdrop" id="kwChatPanel"><div class="kw-panel"><button class="kw-close" data-close="kwChatPanel">×</button><h2>💬 แชตทดลอง</h2><div class="kw-demo-note">ตัวอย่างแชตในเครื่องนี้เท่านั้น ยังส่งข้อความถึงเพื่อนคนอื่นไม่ได้</div><div id="kwChatHistory" style="min-height:110px;max-height:36vh;overflow:auto"></div><form id="kwChatForm"><input id="kwChatText" maxlength="500" placeholder="พิมพ์ข้อความทดลอง..." required/><button class="kw-action">ส่งข้อความทดลอง</button></form></div></div>
+<div class="kw-panel-backdrop" id="kwPayPanel"><div class="kw-panel"><button class="kw-close" data-close="kwPayPanel">×</button><h2>🛡️ ความปลอดภัยในการชำระเงิน</h2><div class="kw-pay-warning"><strong>คำเตือนเพื่อความปลอดภัย</strong><p>แนะนำให้ชำระเงินผ่านระบบ KWAENOI เท่านั้น หากโอนเงินโดยตรงให้ผู้ขายหรือทำธุรกรรมผ่านช่องทางภายนอก การซื้อขายนั้นจะไม่อยู่ภายใต้ระบบคุ้มครองผู้ซื้อของ KWAENOI และแพลตฟอร์มไม่สามารถรับประกันการคืนเงินสำหรับธุรกรรมนอกระบบได้ ทั้งนี้ไม่กระทบสิทธิตามกฎหมายของผู้บริโภค</p></div><div class="kw-demo-note">🚧 ยังไม่เปิดรับเงินจริง ไม่มีการตัดเงินหรือพักเงินในเวอร์ชันทดลองนี้</div><button class="kw-action" data-close="kwPayPanel">รับทราบ</button></div></div>
+<div class="kw-panel-backdrop" id="kwMenuPanel"><div class="kw-panel"><button class="kw-close" data-close="kwMenuPanel">×</button><h2>บัญชีและฟังก์ชันที่กำลังพัฒนา</h2><p>หน้าร้านผู้ขาย · ติดตามร้าน · รีวิวจากผู้ซื้อจริง · ต่อรองราคา · GPS · แจ้งเตือน · ติดตามพัสดุ · ประกาศตามหาสินค้า</p><div class="kw-demo-note">ฟังก์ชันเหล่านี้อยู่ในแผนพัฒนา ยังไม่ใช่ระบบออนไลน์จริง</div><button class="kw-action" id="kwPayOpen">ดูคำเตือนชำระเงิน</button></div></div>
+<script>
+(function(){
+function open(id){document.getElementById(id).classList.add('open')}
+function close(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>close(b.dataset.close)));
+document.querySelectorAll('.kw-panel-backdrop').forEach(p=>p.addEventListener('click',e=>{if(e.target===p)close(p.id)}));
+document.getElementById('kwHome').onclick=()=>{document.getElementById('logoBtn').click();window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('kwCategories').onclick=()=>{document.getElementById('logoBtn').click();document.getElementById('categoriesGrid').scrollIntoView({behavior:'smooth'})};
+document.getElementById('kwSell').onclick=()=>document.getElementById('openSellModalBtn').click();
+document.getElementById('kwChat').onclick=()=>{renderChat();open('kwChatPanel')};
+document.getElementById('kwAccount').onclick=()=>open('kwMenuPanel');
+document.getElementById('kwPayOpen').onclick=()=>{close('kwMenuPanel');open('kwPayPanel')};
+function getChat(){try{return JSON.parse(localStorage.getItem('kwaenoi_demo_chat_v2')||'[]')}catch(e){return []}}
+function renderChat(){const root=document.getElementById('kwChatHistory');root.replaceChildren();const messages=getChat();if(!messages.length){root.textContent='ยังไม่มีข้อความทดลอง'}else messages.forEach(m=>{const d=document.createElement('div');d.className='kw-chat-bubble me';d.textContent=m;root.appendChild(d)});root.scrollTop=root.scrollHeight}
+document.getElementById('kwChatForm').onsubmit=e=>{e.preventDefault();const input=document.getElementById('kwChatText');const messages=getChat();messages.push(input.value.trim());localStorage.setItem('kwaenoi_demo_chat_v2',JSON.stringify(messages.slice(-100)));input.value='';renderChat()};
+})();
+</script>
+
+<div class="kw-panel-backdrop" id="kwV3Panel"><div class="kw-panel"><button class="kw-close" onclick="this.closest('.kw-panel-backdrop').classList.remove('open')">×</button><div id="kwV3Body"></div></div></div>
+<script>
+const kwIcons={car:'<path d="M5 17h14M5 17v2m14-2v2M3 14l2-6h14l2 6v3H3zM7 14h2m6 0h2"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',shirt:'<path d="M8 3l4 3 4-3 5 4-3 5-3-2v11H9V10l-3 2-3-5z"/>',shoe:'<path d="M3 7v10h18v-4l-8-2-4-5-3 4z"/>',tool:'<path d="M14 6l4-4 4 4-4 4-4-1-9 12-3-3 12-9z"/>',home:'<path d="M3 11l9-8 9 8v10H3zM9 21v-7h6v7"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',chat:'<path d="M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4z"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',plus:'<path d="M12 4v16M4 12h16"/>'};
+function kwIcon(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${kwIcons[k]||kwIcons.grid}</svg>`}
+CATEGORIES.forEach((c,i)=>c.icon=kwIcon(['grid','car','phone','shirt','shoe','tool','home'][i]));
+Object.assign(kwIcons,{watch:'<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V2h6v4m-6 12v4h6v-4M12 9v3l2 1"/>',sport:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5c8 4 8 10 0 14"/>',beauty:'<path d="M9 3h6v5H9zM8 8h8v13H8z"/>',plug:'<path d="M8 3v6m8-6v6M5 9h14v3a7 7 0 0 1-14 0zM12 19v3"/>',book:'<path d="M12 5v16M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/>',plant:'<path d="M12 21V10M12 14C3 14 3 5 3 5c9 0 9 9 9 9zm0-3c0-8 9-8 9-8s0 8-9 8"/>',tent:'<path d="M3 21L12 3l9 18zM8 21l4-9 4 9"/>'});
+const kwTax={"Cars and vehicles": ["รถยนต์", "อะไหล่และอุปกรณ์รถยนต์", "มอเตอร์ไซค์", "อะไหล่และอุปกรณ์มอเตอร์ไซค์", "จักรยาน", "อื่นๆ"], "Mobile phones and electronics": ["สมาร์ทโฟน", "โน้ตบุ๊ก", "คอมพิวเตอร์", "สมาร์ทวอทช์", "เครื่องเสียง", "อุปกรณ์เสริม", "อื่นๆ"], "Clothing": ["เสื้อสูท", "เสื้อผ้า", "กางเกง", "รองเท้า", "นาฬิกา", "กระเป๋า", "หมวก", "เครื่องประดับ", "อื่นๆ"], "Tools and mechanical equipment": ["เครื่องมือช่าง", "งานไฟฟ้า", "งานประปา", "งานไม้", "เครื่องมือวัด", "เครื่องมือเชื่อม", "อุปกรณ์เซฟตี้", "อื่นๆ"], "Home decoration and furniture": ["เฟอร์นิเจอร์", "ของแต่งบ้าน", "สวน", "อื่นๆ"], "Sports": ["ฟุตบอล", "บาสเกตบอล", "แบดมินตัน", "เทนนิส", "กอล์ฟ", "ฟิตเนส", "อุปกรณ์ตกปลา", "อื่นๆ"], "Beauty": ["สกินแคร์", "เครื่องสำอาง", "น้ำหอม", "เครื่องโกนหนวด", "อุปกรณ์เสริมสวย", "อื่นๆ"], "Appliances": ["ตู้เย็น", "พัดลม", "แอร์", "เครื่องซักผ้า", "อุปกรณ์ครัว", "อื่นๆ"], "Collectibles": ["อาร์ตทอย", "โมเดลการ์ตูน", "การ์ดสะสม", "ตุ๊กตา", "เลโก้", "ของหายาก"], "Agriculture": ["เครื่องตัดหญ้า", "ปั๊มน้ำ", "ยานพาหนะ", "อุปกรณ์สวน", "อื่นๆ"], "RealEstate": ["บ้าน", "โรงงานและโกดัง", "คอนโดมิเนียม", "ทาวน์โฮม", "ที่ดิน", "อาคารพาณิชย์", "เซ้งและขายกิจการ", "อื่นๆ"], "Baby": ["ผ้าอ้อม", "เสื้อผ้าเด็ก", "ที่นอนเด็ก", "รถเข็นเด็ก", "คาร์ซีท", "ของเล่นเด็ก", "อุปกรณ์สำหรับเด็ก", "อื่นๆ"], "Other": ["อื่นๆ"]};
+const kwCategories=[["Cars and vehicles", "ยานพาหนะ", "car"], ["Mobile phones and electronics", "มือถือและอิเล็กทรอนิกส์", "phone"], ["Clothing", "แฟชั่น", "shirt"], ["Tools and mechanical equipment", "อุปกรณ์การช่าง", "tool"], ["Home decoration and furniture", "บ้านและเฟอร์นิเจอร์", "home"], ["Baby", "แม่และเด็ก", "grid"], ["Sports", "กีฬาและอุปกรณ์กีฬา", "sport"], ["Beauty", "ความงามและการดูแลตัวเอง", "beauty"], ["Appliances", "เครื่องใช้ไฟฟ้า", "plug"], ["Collectibles", "โมเดลและของสะสม", "grid"], ["Agriculture", "การเกษตรและสวน", "plant"], ["RealEstate", "อสังหาริมทรัพย์", "home"]];
+CATEGORIES.splice(0,CATEGORIES.length,{id:'all',name:'ทุกหมวดหมู่',icon:kwIcon('grid')},...kwCategories.map(([id,name,k])=>({id,name,icon:kwIcon(k)})),{id:'Other',name:'อื่นๆ',icon:kwIcon('grid')});
+const kwCatSelect=document.getElementById('itemCategory');kwCatSelect.replaceChildren(new Option('เลือกหมวดหมู่',''),...kwCategories.map(([id,name])=>new Option(name,id)),new Option('อื่นๆ','Other'));
+function kwFill(el,cat,first){el.replaceChildren(new Option(first,''));(kwTax[cat]||[]).forEach(x=>el.add(new Option(x,x)));}
+window.kwSubRefresh=()=>kwFill(document.getElementById('kwBrowseSub'),filterState.category,'ทุกหมวดหมู่ย่อย');
+document.getElementById('itemCategory').addEventListener('change',()=>kwFill(document.getElementById('kwSub'),document.getElementById('itemCategory').value,'เลือกหมวดหมู่ย่อย'));
+document.getElementById('kwBrowseSub').onchange=renderProducts;
+kwFill(document.getElementById('kwSub'),'','เลือกหมวดหมู่ย่อย');
+function kwSync(){document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===filterState.condition));}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const r=[...document.querySelectorAll('[name=condition]')].find(r=>r.value===b.dataset.mode);r.checked=true;r.dispatchEvent(new Event('change'));kwSync()});
+const oldReset=resetFilters;resetFilters=function(){kwSubRefresh();oldReset();kwSubRefresh();renderProducts();kwSync()};document.getElementById('resetFiltersBtn').addEventListener('click',()=>{kwSubRefresh();renderProducts();kwSync()});document.getElementById('logoBtn').addEventListener('click',kwSync);
+document.querySelectorAll('[name=condition]').forEach(r=>r.addEventListener('change',kwSync));
+['kwHome','kwCategories','kwSell','kwChat','kwAccount'].forEach((id,i)=>document.querySelector('#'+id+' b').innerHTML=kwIcon(['home','grid','plus','chat','user'][i]));
+function kwPanel(html){document.getElementById('kwV3Body').innerHTML=html;document.getElementById('kwV3Panel').classList.add('open')}
+function kwRequests(){try{return JSON.parse(localStorage.getItem('kw_inspections_v3')||'[]')}catch{return []}}
+function kwInspect(id){const p=products.find(x=>x.id===id);kwPanel(`<h2>เรียกทีมช่างตรวจรถ</h2><p>${escapeHTML(p.title)}</p><p class="kw-demo-note">จำลองคำขอเท่านั้น ยังไม่มีทีมรับงานจริง ค่าตรวจและเดินทางแยกจากค่าธรรมเนียมการขาย ราคายังไม่กำหนด</p><form id="kwInspectForm"><label>พื้นที่นัดหมาย<input required id="kwPlace" placeholder="จังหวัด / อำเภอ"></label><label>รายละเอียดที่ต้องการตรวจ<textarea id="kwCheck" placeholder="ประวัติแท็กซี่ เครื่องยนต์ ตัวถัง"></textarea></label><button class="kw-action">บันทึกคำขอทดลอง</button></form>`);document.getElementById('kwInspectForm').onsubmit=e=>{e.preventDefault();let a=kwRequests();a.push({id:Date.now(),product:id,place:document.getElementById('kwPlace').value,notes:document.getElementById('kwCheck').value,status:'requested'});localStorage.setItem('kw_inspections_v3',JSON.stringify(a));kwPanel('<h2>บันทึกคำขอทดลองแล้ว</h2><p>ยังไม่ได้ส่งทีมช่างจริง</p>')}}
+const oldDetail=openProductDetail;openProductDetail=function(id){oldDetail(id);const p=products.find(x=>x.id===id);if(!p)return;const d=document.createElement('div');d.className='kw-extra';d.innerHTML=`<p>สภาพที่ผู้ขายระบุ: ${escapeHTML(p.percent||'ไม่ระบุ')} ${p.percent?'%':''}</p><p>ตำหนิ: ${escapeHTML(p.defects||'ไม่ระบุ')}</p><p>ค่าธรรมเนียมตามแผน ${p.storeId?5:7}% · ระบบชำระเงินยังเป็นตัวอย่าง</p><button class="btn btn-outline" id="kwBuyDemo">ดูขั้นตอนซื้อขาย</button> ${p.category==='Cars and vehicles'?'<button class="btn btn-primary" id="kwInspectBtn">เรียกทีมช่างตรวจรถ</button>':''}`;document.getElementById('detailModalBody').append(d);document.getElementById('kwBuyDemo').onclick=()=>kwPanel('<h2>ขั้นตอนซื้อขาย (จำลอง)</h2><p>ชำระเงิน → พักเงิน → ขนส่ง → ผู้ซื้อยืนยันรับ → จ่ายผู้ขาย</p><p>ไม่นับเวลาระหว่างขนส่ง หากมีข้อพิพาทให้ระงับการจ่ายเงิน เจ้าหน้าที่ติดตามเมื่อผู้ซื้อไม่ตอบ</p><p>ยังไม่มีการรับเงินจริง</p>');if(document.getElementById('kwInspectBtn'))document.getElementById('kwInspectBtn').onclick=()=>kwInspect(id);if(p.sellerId==='seller-you'){const b=document.createElement('button');b.className='btn btn-outline';b.textContent=p.status==='paused'?'เปิดประกาศ':'พักประกาศ';b.onclick=()=>{p.status=p.status==='paused'?'active':'paused';saveProducts();closeModal('detailModalBackdrop');renderProducts();if(filterState.activeSellerId)renderSellerProfileContent(filterState.activeSellerId)};d.append(b)}};
+const oldProfile=renderSellerProfileContent;renderSellerProfileContent=function(id){oldProfile(id);const seller=SELLERS[id];if(!seller)return;const v=document.getElementById('sellerProfileView');const d=document.createElement('div');d.className='kw-extra';d.textContent=id==='seller-you'?'บัญชีผู้ขายทั่วไป · เปิดหน้าร้านได้จากเมนูบัญชี': 'ข้อมูลหน้าร้านยังไม่เชื่อมออนไลน์ · '+seller.name;v.prepend(d)};
+const menu=document.querySelector('#kwMenuPanel .kw-panel');const more=document.createElement('div');more.innerHTML='<button class="kw-action" id="kwStoreSetup">ตั้งค่าหน้าร้าน</button> <button class="kw-action" id="kwHQ">สำนักงานใหญ่ (จำลอง)</button>';menu.append(more);
+document.getElementById('kwStoreSetup').onclick=()=>kwPanel('<h2>ตั้งค่าหน้าร้าน</h2><form id="kwStoreForm"><select id="kwStoreType"><option>ผู้ขายทั่วไป</option><option>ร้านค้า</option><option>แบรนด์ทางการ (รอตรวจสอบ)</option></select><input id="kwStoreName" placeholder="ชื่อร้าน"><button class="kw-action">บันทึกในเครื่อง</button></form>');
+document.addEventListener('submit',e=>{if(e.target.id==='kwStoreForm'){e.preventDefault();showToast('กรุณาใช้ระบบหน้าร้านออนไลน์')}});
+document.getElementById('kwHQ').onclick=()=>{kwPanel('<h2>สำนักงานใหญ่ (จำลอง)</h2><p>ทดสอบระงับประกาศจากรายงานทีมช่าง ไม่ใช่ระบบสิทธิ์จริง</p>'+kwRequests().map(r=>`<div class="kw-extra">${escapeHTML(products.find(p=>p.id===r.product)?.title||r.product)}<p>${escapeHTML(r.notes)}</p><button class="btn btn-outline" data-suspend="${escapeHTML(r.product)}">ระงับประกาศทดลอง</button></div>`).join(''));document.querySelectorAll('[data-suspend]').forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.suspend);if(p){p.status='suspended';saveProducts();renderProducts();b.disabled=true;b.textContent='ระงับแล้ว'}})};
+renderCategories();renderProducts();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+const url='https://mmdbnvueqhziwljureps.supabase.co';
+const key='sb_publishable_0k5TsGH78ztk5Eyh6koRXw_GYC9Bazy';
+const panel=document.createElement('section');
+panel.style.cssText='padding:12px;border:1px solid #94a3b8;border-radius:12px;margin:12px 0';
+panel.innerHTML=`<h3>บัญชีออนไลน์ KWAENOI</h3><p id="kwLiveStatus" role="status">กำลังตรวจสอบระบบ...</p><form id="kwLiveAuth"><label>อีเมล<input type="email" id="kwLiveEmail" required autocomplete="email" class="input-field"></label><label>รหัสผ่าน<input type="password" id="kwLivePassword" required minlength="6" autocomplete="current-password" class="input-field"></label><button class="kw-action" type="submit" value="login">เข้าสู่ระบบ</button> <button class="kw-action" type="submit" value="signup">สมัครสมาชิก</button></form><button class="kw-action" id="kwLiveOut" type="button" hidden>ออกจากระบบ</button><button class="kw-action" id="kwLiveRead" type="button">ทดสอบอ่านฐานข้อมูล</button><p>ทดสอบบัญชีและลงขายออนไลน์จริง รูปจากลิงก์ HTTPS เท่านั้น รายการโปรดยังบันทึกในเครื่อง</p>`;
+document.querySelector('#kwMenuPanel .kw-panel').prepend(panel);
+const avatarArea=document.createElement('div');avatarArea.innerHTML='<label style="display:block;margin:8px 0">รูปโปรไฟล์ <input type="file" id="kw34Avatar" accept="image/*" class="input-field"></label><img id="kw34AvatarPreview" alt="รูปโปรไฟล์" style="width:72px;height:72px;object-fit:cover;border-radius:50%;display:none"><small>เก็บออนไลน์ผ่าน bucket avatars เมื่อกำหนด Storage และสิทธิ์แล้ว</small>';panel.append(avatarArea);
+
+const el=id=>document.getElementById(id), status=t=>el('kwLiveStatus').textContent=t;
+if(!window.supabase){status('โหลดระบบออนไลน์ไม่ได้ กรุณาตรวจอินเทอร์เน็ต');return;}
+const db=window.supabase.createClient(url,key);
+document.getElementById('kw34Avatar').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const {data:{user}}=await db.auth.getUser();if(!user)throw Error('กรุณาเข้าสู่ระบบก่อน');if(!f.type.startsWith('image/')||f.size>5*1024*1024)throw Error('รูปต้องไม่เกิน 5 MB');const u=await uploadPhoto(f,user.id,'avatars');const {error}=await db.auth.updateUser({data:{avatar_url:u}});if(error)throw error;document.getElementById('kw34AvatarPreview').src=u;document.getElementById('kw34AvatarPreview').style.display='block';showToast('บันทึกรูปโปรไฟล์แล้ว');}catch(err){showToast(err.message);}e.target.value='';});
+const banner=document.createElement('p'); banner.className='kw-demo-note'; banner.textContent='กำลังโหลดสินค้าออนไลน์'; document.getElementById('productGrid').before(banner);
+let loadSeq=0;
+async function refreshProducts(){const seq=++loadSeq; try {const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false}); if(seq!==loadSeq)return; if(error)throw error; const storeResult=await db.from("stores").select("id,name,description,is_verified"); if(seq!==loadSeq)return; if(storeResult.error)throw storeResult.error; for(const st of storeResult.data){SELLERS[st.id]={id:st.id,name:st.name,initials:st.name.slice(0,2),location:"",rating:0,reviews:0,verified:st.is_verified};} products=data.map(r=>{const sid=String(r.seller_id); SELLERS[sid]={id:sid,name:'ผู้ขาย KWAENOI',initials:'KW',location:String(r.province||''),joined:'-',rating:0,reviews:0,verified:false,bio:'ยังไม่ได้เชื่อมข้อมูลโปรไฟล์จริง'}; return {id:r.id,storeId:r.store_id,sellerId:sid,title:r.title,category:r.category==='Shoes'?'Clothing':r.category,subcategory:r.subcategory,condition:['new','Brand-New','มือหนึ่ง'].includes(r.condition)?'Brand-New':'Second-Hand',price:Number(r.price),location:r.province,description:r.description,percent:r.condition_percent,defects:r.defects,createdAt:Date.parse(r.created_at)||0,image: /^https:\/\//i.test(r.image_url||'')?r.image_url:''};}); renderCategories();renderProducts();banner.textContent='สินค้าออนไลน์ '+products.length+' รายการที่มีสิทธิ์เห็น';}catch(e){if(seq!==loadSeq)return;products=[];renderCategories();renderProducts();banner.textContent='โหลดสินค้าไม่สำเร็จ: '+e.message;}}
+const form=document.getElementById('sellForm');
+const file=document.getElementById('itemImageFile');
+const photoPreview=document.getElementById('kw34PhotoPreview');
+let chosenPhotos=[];
+function drawPhotos(){photoPreview.replaceChildren();chosenPhotos.forEach((f,i)=>{const card=document.createElement('div');card.className='kw34-photo';const im=document.createElement('img');im.src=URL.createObjectURL(f);im.onload=()=>URL.revokeObjectURL(im.src);const cover=document.createElement('button');cover.type='button';cover.textContent=i===0?'✓ รูปปก':'ตั้งเป็นปก';cover.onclick=()=>{chosenPhotos.splice(i,1);chosenPhotos.unshift(f);drawPhotos();};const remove=document.createElement('button');remove.type='button';remove.textContent='ลบ';remove.onclick=()=>{chosenPhotos.splice(i,1);drawPhotos();};card.append(im,cover,remove);photoPreview.append(card);});}
+file.addEventListener('change',()=>{const incoming=[...file.files];if(chosenPhotos.length+incoming.length>4){showToast('เลือกรูปสินค้าได้สูงสุด 4 รูป');file.value='';return;}if(incoming.some(f=>!f.type.startsWith('image/')||f.size>5*1024*1024)){showToast('รับเฉพาะรูปภาพไม่เกิน 5 MB ต่อรูป');file.value='';return;}chosenPhotos.push(...incoming);file.value='';drawPhotos();});
+async function uploadPhoto(f,userId,bucket){const ext=(f.type.split('/')[1]||'jpg').replace(/[^a-z0-9]/gi,'').replace('jpeg','jpg');const path=userId+'/'+crypto.randomUUID()+'.'+ext;const {error}=await db.storage.from(bucket).upload(path,f,{contentType:f.type,upsert:false});if(error)throw Error('อัปโหลดรูปไม่สำเร็จ ('+bucket+'): '+error.message+' — ต้องตั้งค่า Storage และสิทธิ์ก่อน');const {data}=db.storage.from(bucket).getPublicUrl(path);return data.publicUrl;}
+
+const note=document.createElement('p');note.className='kw-demo-note';note.textContent='Alpha 3.4: อัปโหลดได้สูงสุด 4 รูปผ่าน Supabase Storage (ต้องสร้าง bucket product-images และกำหนดสิทธิ์ก่อนใช้งานจริง)';form.prepend(note);
+const district=document.createElement('div');district.className='form-group';district.innerHTML='<label for="kwDistrict">อำเภอ (ไม่บังคับ)</label><input id="kwDistrict" class="input-field">';form.insertBefore(district,document.getElementById('kwConditionPercent').closest('.form-group'));
+form.addEventListener('submit',async e=>{e.preventDefault();const alert=document.getElementById('sellErrorAlert');const fail=t=>{alert.textContent=t;alert.classList.add('show');alert.scrollIntoView({block:'center',behavior:'smooth'});};alert.classList.remove('show');const btn=form.querySelector('[type=submit]');if(btn.disabled)return;btn.disabled=true;try{const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw new Error('กรุณาเข้าสู่ระบบออนไลน์ก่อนลงขาย');const val=id=>document.getElementById(id).value.trim();const title=val('itemTitle'),description=val('itemDescription'),condition=val('itemCondition'),defects=val('kwDefects'),pct=val('kwConditionPercent'),image=val('itemImageUrl');if(!title||!description)throw new Error('กรอกชื่อและรายละเอียด');if(checkProhibitedListing(title,description))throw new Error('สินค้าประเภทนี้ไม่อนุญาตให้ลงขาย');if((pct==='100'||condition==='Brand-New')&&/แตก|บวม|เสีย|ชำรุด|ร้าว|broken|cracked/i.test(defects+' '+description))throw new Error('สภาพสินค้าไม่สอดคล้องกับตำหนิ');if(image&&!/^https:\/\//i.test(image))throw new Error('ใช้ลิงก์รูป HTTPS เท่านั้น');if(!['Brand-New','Second-Hand'].includes(condition))throw new Error('กรุณาเลือกประเภทสินค้า');if(!(Number(val('itemPrice'))>0))throw new Error('ราคาต้องมากกว่า 0 บาท');if(pct!==''&&(!Number.isInteger(Number(pct))||Number(pct)<0||Number(pct)>100))throw new Error('สภาพสินค้าต้องเป็นจำนวนเต็ม 0–100');const uploadedUrls=[];for(const photo of chosenPhotos)uploadedUrls.push(await uploadPhoto(photo,user.id,'product-images'));const primaryImage=uploadedUrls[0]||image;const payload={store_id:el("kwSellStore").value||null,seller_id:user.id,title,category:val('itemCategory'),subcategory:val('kwSub')||null,condition:condition,price:Number(val('itemPrice')),currency:'THB',country:'TH',province:val('itemLocation'),district:val('kwDistrict')||null,condition_percent:pct===''?null:Number(pct),defects:defects||null,description,image_url:primaryImage||null};const {data:inserted,error}=await db.from('products').insert(payload).select('id').single();if(error)throw error;if(uploadedUrls.length>1){const {error:photosError}=await db.from('product_images').insert(uploadedUrls.map((url,i)=>({product_id:inserted.id,image_url:url,position:i})));if(photosError)showToast('ประกาศสำเร็จ แต่รูปเพิ่มเติมต้องตั้งค่าตาราง product_images');}chosenPhotos=[];drawPhotos();form.reset();closeModal('sellModalBackdrop');showToast('บันทึกประกาศออนไลน์สำเร็จ');await refreshProducts();}catch(err){fail('ลงขายไม่สำเร็จ: '+err.message);}finally{btn.disabled=false;}});
+refreshProducts();
+function sessionUI(session){el('kwLiveAuth').hidden=!!session;el('kwLiveOut').hidden=!session;status(session?'เข้าสู่ระบบแล้ว: '+session.user.email:'ยังไม่ได้เข้าสู่ระบบออนไลน์');const avatar=session?.user?.user_metadata?.avatar_url;el('kw34AvatarPreview').style.display=avatar?'block':'none';if(avatar)el('kw34AvatarPreview').src=avatar;}
+db.auth.onAuthStateChange((_event,session)=>{sessionUI(session);setTimeout(refreshProducts,0);});
+el('kwLiveAuth').onsubmit=async e=>{e.preventDefault();const buttons=[...e.target.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{const credentials={email:el('kwLiveEmail').value.trim(),password:el('kwLivePassword').value};const signup=e.submitter?.value==='signup';const {data,error}=await (signup?db.auth.signUp(credentials):db.auth.signInWithPassword(credentials));if(error)throw error;el('kwLivePassword').value='';if(signup&&!data.session)status('หากสมัครสำเร็จ โปรดตรวจอีเมลยืนยันก่อนเข้าสู่ระบบ');else sessionUI(data.session);}catch(err){status('ไม่สำเร็จ: '+err.message);}finally{buttons.forEach(b=>b.disabled=false);}};
+el('kwLiveOut').onclick=async()=>{try{const {error}=await db.auth.signOut();if(error)throw error;sessionUI(null);}catch(err){status(err.message);}};
+el('kwLiveRead').onclick=async()=>{status('กำลังทดสอบ...');try{const {count,error}=await db.from('products').select('*',{count:'exact',head:true});if(error)throw error;status('อ่านตาราง products สำเร็จ: '+count+' รายการที่บัญชีนี้มีสิทธิ์เห็น');}catch(err){status('อ่านฐานข้อมูลไม่สำเร็จ: '+err.message);}};
+
+const storeField=document.createElement('div');storeField.className='form-group full';storeField.innerHTML='<label>ลงขายในนาม</label><select id="kwSellStore" class="input-field"><option value="">ผู้ขายทั่วไป</option></select>';form.prepend(storeField);
+let activeRoom=null, chatUser=null, channel=null, chatEpoch=0;
+const chatPanel=el('kwChatPanel'), history=el('kwChatHistory'), chatForm=el('kwChatForm');
+chatPanel.querySelector('h2').textContent='แชต KWAENOI';chatPanel.querySelector('.kw-demo-note').textContent='ข้อความออนไลน์ระหว่างผู้ซื้อและผู้ขาย';el('kwChatText').placeholder='พิมพ์ข้อความ';el('kwChatText').maxLength=5000;chatForm.querySelector('button').textContent='ส่งข้อความ';
+const back=document.createElement('button');back.className='btn btn-outline';back.textContent='กลับไปรายการแชต';history.before(back);
+async function userNow(){const {data,error}=await db.auth.getUser();if(error||!data.user)throw Error('กรุณาเข้าสู่ระบบออนไลน์ก่อน');return data.user;}
+function stopChat(){chatEpoch++;activeRoom=null;chatUser=null;if(channel){db.removeChannel(channel);channel=null;}history.replaceChildren();chatForm.hidden=true;el('kwChatText').value='';}
+function err(e){showToast(e.message||String(e));}
+let selectedStore=null;
+async function rooms(storeId=null){if(typeof storeId!=="string")storeId=null;selectedStore=storeId;stopChat();const epoch=chatEpoch;chatPanel.classList.add('open');back.hidden=true;history.textContent='กำลังโหลด...';try{const u=await userNow();const {data,error}=await db.from('conversations').select('*').order('created_at',{ascending:false});if(epoch!==chatEpoch)return;if(error)throw error;const rows=await Promise.all(data.filter(r=>storeId?(r.store_id===storeId&&r.seller_id===u.id):!(r.store_id&&r.seller_id===u.id)).map(async r=>{const [last,unread,offer,notice]=await Promise.all([db.from('messages').select('content,created_at').eq('conversation_id',r.id).order('created_at',{ascending:false}).limit(1),db.from('messages').select('id',{count:'exact',head:true}).eq('conversation_id',r.id).neq('sender_id',u.id).is('read_at',null),db.from('kw_offers').select('*').eq('conversation_id',r.id).order('created_at',{ascending:false}).limit(1),db.from('kw_notifications').select('id',{count:'exact',head:true}).eq('conversation_id',r.id).neq('title','ข้อความใหม่').is('read_at',null)]);if(last.error||unread.error||offer.error||notice.error)throw last.error||unread.error||offer.error||notice.error;const o=offer.data[0],m=last.data[0];return {r,last:o&&(!m||Date.parse(o.created_at)>=Date.parse(m.created_at))?{content:'เสนอราคา ฿'+Number(o.amount).toLocaleString('th-TH')+' · '+({pending:'รอตอบ',accepted:'ตกลงแล้ว',rejected:'ปฏิเสธ',countered:'เสนอใหม่'})[o.state],created_at:o.created_at}:m,count:(unread.count||0)+(notice.count||0),p:products.find(p=>p.id===r.product_id)};}));if(epoch!==chatEpoch)return;rows.sort((a,b)=>Date.parse(b.last?.created_at||b.r.created_at)-Date.parse(a.last?.created_at||a.r.created_at));history.innerHTML='<input id="kw31Search" placeholder="ค้นหาการสนทนา"><div class="kw31-tabs"><button class="btn btn-outline active" data-chatfilter="all">ทั้งหมด</button><button class="btn btn-outline" data-chatfilter="unread">ยังไม่ได้อ่าน</button></div><div id="kw31Rooms"></div>';if(storeId){const h=document.createElement('h3');h.textContent=SELLERS[storeId]?.name||'แชตร้านค้า';history.prepend(h);const b=document.createElement('button');b.className='btn btn-outline';b.textContent='กลับไปแชตทั้งหมด';b.onclick=()=>rooms();history.prepend(b);}let mode='all';function draw(){const q=el('kw31Search').value.toLowerCase(), root=el('kw31Rooms');root.replaceChildren();for(const x of rows){const {r,p,last,count}=x;const name=r.buyer_id===u.id?(SELLERS[r.store_id||r.seller_id]?.name||'ผู้ขาย KWAENOI'):'ผู้ซื้อ KWAENOI';const title=p?.title||'สนทนากับร้านค้า';if(mode==='unread'&&!count||!(name+' '+title+' '+(last?.content||'')).toLowerCase().includes(q))continue;const b=document.createElement('button');b.className='kw31-row';b.innerHTML=`<span class="kw31-thumb">${r.store_id?'ร้าน':'K'}</span><span class="kw31-main"><strong>${escapeHTML(name)}</strong><small>${escapeHTML(title)}</small><small>${escapeHTML(last?.content||'ยังไม่มีข้อความ')}</small></span><span><small>${last?new Date(last.created_at).toLocaleDateString('th-TH',{day:'numeric',month:'short'}):''}</small>${count?`<span class="kw31-unread">${count}</span>`:''}</span>`;if(p?.image){const img=document.createElement('img');img.src=p.image;img.alt='';b.firstChild.replaceWith(img);}b.onclick=()=>room(r.id);root.append(b);}if(!root.children.length)root.textContent='ไม่มีการสนทนาในรายการนี้';}el('kw31Search').oninput=draw;history.querySelectorAll('[data-chatfilter]').forEach(b=>b.onclick=()=>{mode=b.dataset.chatfilter;history.querySelectorAll('[data-chatfilter]').forEach(x=>x.classList.toggle('active',x===b));draw();});draw();}catch(e){if(epoch===chatEpoch)history.textContent=e.message;}}
+async function messages(epoch){const id=activeRoom;const {data,error}=await db.from('messages').select('*').eq('conversation_id',id).order('created_at');if(epoch!==chatEpoch)return;if(error){history.textContent=error.message;return;}history.replaceChildren();for(const m of data){const d=document.createElement('div');d.className='kw-chat-bubble'+(m.sender_id===chatUser?' me':'');d.textContent=m.content;history.append(d);}await drawOffers(id,epoch);if(epoch!==chatEpoch)return;history.scrollTop=history.scrollHeight;if(chatPanel.classList.contains("open")){const ids=data.filter(m=>m.sender_id!==chatUser&&!m.read_at).map(m=>m.id);if(ids.length){const result=await db.from("messages").update({read_at:new Date().toISOString()}).in("id",ids).is("read_at",null);if(result.error&&epoch===chatEpoch)err(result.error);}}}
+async function room(id){stopChat();const epoch=chatEpoch;try{const u=await userNow();if(epoch!==chatEpoch)return;chatUser=u.id;activeRoom=id;back.hidden=false;chatPanel.classList.add('open');chatForm.hidden=false;channel=db.channel('kw-room-'+id+'-'+epoch).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+id},()=>messages(epoch)).subscribe(()=>{if(epoch===chatEpoch)messages(epoch);});await messages(epoch);}catch(e){err(e);}}
+async function contact(p,store){try{const u=await userNow(), seller=p?.sellerId||store.owner_id, sid=p?p.storeId:store.id;if(u.id===seller)throw Error('ไม่สามารถแชตกับตัวเอง');let q=db.from('conversations').select('id').eq('buyer_id',u.id).eq('seller_id',seller);q=p?q.eq('product_id',p.id):q.is('product_id',null).eq('store_id',sid);let {data,error}=await q.limit(1);if(error)throw error;let id=data[0]?.id;if(!id){const r=await db.from('conversations').insert({buyer_id:u.id,seller_id:seller,product_id:p?.id||null,store_id:sid||null}).select('id').single();if(r.error)throw r.error;id=r.data.id;}closeModal('detailModalBackdrop');el('kwV3Panel').classList.remove('open');selectedStore=null;await room(id);}catch(e){err(e);}}
+window.kwContact=p=>contact(p);el('kwChat').onclick=rooms;back.onclick=()=>rooms(selectedStore);chatForm.onsubmit=async e=>{e.preventDefault();const btn=chatForm.querySelector('button'),input=el('kwChatText'),content=input.value.trim(),epoch=chatEpoch;if(!activeRoom||!content||btn.disabled)return;btn.disabled=true;try{const u=await userNow();if(epoch!==chatEpoch)return;const {error}=await db.from('messages').insert({conversation_id:activeRoom,sender_id:u.id,content});if(error)throw error;if(epoch===chatEpoch){input.value='';await messages(epoch);}}catch(e){err(e);}finally{btn.disabled=false;}};
+chatPanel.querySelector('.kw-close').addEventListener('click',stopChat);chatPanel.addEventListener('click',e=>{if(e.target===chatPanel)stopChat();});
+async function myStores(){const sel=el('kwSellStore');sel.replaceChildren(new Option('ผู้ขายทั่วไป',''));const {data:{session}}=await db.auth.getSession();if(!session)return;const {data,error}=await db.from('stores').select('id,name').eq('owner_id',session.user.id);if(error){err(error);return;}for(const st of data)sel.add(new Option(st.name,st.id));}
+async function storeView(id){try{const {data:st,error}=await db.from('stores').select('*').eq('id',id).single();if(error)throw error;const list=products.filter(p=>p.storeId===id);kwPanel(`<div class="kw31-cover"></div><div class="kw31-card"><div id="kw32Logo"></div><h2>${escapeHTML(st.name)}</h2><p>${escapeHTML(st.slogan||'')}</p><p>${st.is_verified?'✓ ยืนยันแล้ว':st.store_type==='brand'?'แบรนด์ (ยังไม่ยืนยัน)':'ร้านค้า'} · ${list.length} สินค้า</p><button id="kwStoreChat" class="kw-action">แชตกับร้าน</button></div><div class="kw31-tabs"><button class="btn btn-outline" data-stab="products">สินค้า</button><button class="btn btn-outline" data-stab="reviews">รีวิว</button><button class="btn btn-outline" data-stab="about">เกี่ยวกับร้าน</button></div><div id="kwStoreProducts"></div>`);const cover=document.querySelector('#kwV3Panel .kw31-cover');if(/^https:\/\//i.test(st.cover_url||'')){const img=document.createElement('img');img.className='kw31-cover';img.src=st.cover_url;cover.replaceWith(img);}if(/^https:\/\//i.test(st.logo_url||'')){const img=document.createElement('img');img.className='kw32-logo';img.src=st.logo_url;img.alt='โลโก้ร้าน';el('kw32Logo').append(img);}el('kwStoreChat').onclick=()=>contact(null,st);function tab(t){const root=el('kwStoreProducts');if(t==='reviews'){root.textContent='ระบบรีวิวจากคำสั่งซื้อยังไม่เปิดใช้งาน';return;}if(t==='about'){root.textContent=st.description||'ยังไม่มีรายละเอียดร้าน';return;}root.innerHTML='<input id="kwStoreSearch" placeholder="ค้นหาสินค้าในร้าน"><select id="kwStoreCondition"><option value="">ทั้งหมด</option><option value="Brand-New">มือหนึ่ง</option><option value="Second-Hand">มือสอง</option></select><div id="kwStoreList" class="product-grid"></div>';function draw(){const out=el('kwStoreList');out.replaceChildren();for(const p of list){if(!p.title.toLowerCase().includes(el('kwStoreSearch').value.toLowerCase())||(el('kwStoreCondition').value&&p.condition!==el('kwStoreCondition').value))continue;out.insertAdjacentHTML('beforeend',createProductCardHTML(p));}bindProductCardEvents(out);out.querySelectorAll('[data-open-detail]').forEach(b=>b.addEventListener('click',()=>el('kwV3Panel').classList.remove('open')));if(!out.children.length)out.textContent='ไม่พบสินค้า';}el('kwStoreSearch').oninput=draw;el('kwStoreCondition').onchange=draw;draw();}document.querySelectorAll('[data-stab]').forEach(b=>b.onclick=()=>tab(b.dataset.stab));tab('products');}catch(e){err(e);}}
+async function setup(){try{const u=await userNow();const {data,error}=await db.from('stores').select('*').eq('owner_id',u.id).order('created_at');if(error)throw error;kwPanel(`<h2>ร้านค้าของฉัน</h2><p>เปิดร้านแล้ว ${data.length}/3 ร้าน</p><div class="kw31-progress"><span style="width:${Math.min(100,data.length/3*100)}%"></span></div><div id="kwOwnedStores"></div>${data.length<3?'<button id="kwCreateStore" class="kw-action">＋ สร้างร้านใหม่</button>':'<p>เปิดร้านครบ 3 ร้านแล้ว</p>'}<p class="kw-demo-note">ช่วงทดลอง: ยังไม่บังคับยอดขายปลดล็อกร้าน</p>`);for(const st of data){const card=document.createElement('div');card.className='kw31-card';card.innerHTML=`<h3>${escapeHTML(st.name)}</h3><p>${escapeHTML(st.slogan||'ยังไม่มีคำขวัญ')}</p><p>${products.filter(p=>p.storeId===st.id).length} สินค้า · ${st.is_verified?'ยืนยันแล้ว':'ยังไม่ยืนยัน'}</p><div class="kw31-tabs"><button class="btn btn-outline">ดูหน้าร้าน</button><button class="btn btn-outline">จัดการร้าน</button><button class="btn btn-outline">แชตร้านค้า</button></div>`;const buttons=card.querySelectorAll('button');buttons[0].onclick=()=>storeView(st.id);buttons[1].onclick=()=>editStore(u,st);buttons[2].onclick=()=>{el('kwV3Panel').classList.remove('open');rooms(st.id);};el('kwOwnedStores').append(card);}if(el('kwCreateStore'))el('kwCreateStore').onclick=()=>editStore(u,null);}catch(e){err(e);}}
+function editStore(u,st){kwPanel(`<h2>${st?'จัดการร้าน':'สร้างร้านใหม่'}</h2><form id="kwOnlineStore"><label>ชื่อร้าน<input id="kwOnlineName" required maxlength="100"></label><label>คำขวัญ (ไม่เกิน 80 ตัวอักษร)<input id="kwOnlineSlogan" maxlength="80"></label><label>รายละเอียดร้าน<textarea id="kwOnlineDesc"></textarea></label><label>ลิงก์รูปโลโก้ HTTPS<input id="kw32LogoUrl" type="url"></label><label>ลิงก์รูปปก HTTPS<input id="kw32CoverUrl" type="url"></label>${st?'':'<select id="kwOnlineType"><option value="business">ร้านค้า</option><option value="brand">แบรนด์ (รอตรวจสอบ)</option></select>'}${st?'':'<p>ร้านใหม่: ตัวอย่างเงื่อนไข 8 ข้อ ดูได้ในเมนูบัญชี นโยบายร้านค้าและการรับเงิน</p><label><input type="checkbox" required> รับทราบว่าเป็นการสร้างร้านทดสอบ ยังไม่ยืนยันตัวตนหรือเปิดรับเงินจริง</label>'}<button class="kw-action">บันทึก</button><button type="button" id="kwStoreBack" class="btn btn-outline">กลับ</button></form>`);el('kwOnlineName').value=st?.name||'';el('kwOnlineSlogan').value=st?.slogan||'';el('kwOnlineDesc').value=st?.description||'';el('kw32LogoUrl').value=st?.logo_url||'';el('kw32CoverUrl').value=st?.cover_url||'';el('kwStoreBack').onclick=setup;el('kwOnlineStore').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{const payload={name:el('kwOnlineName').value.trim(),slogan:el('kwOnlineSlogan').value.trim()||null,description:el('kwOnlineDesc').value.trim(),logo_url:el('kw32LogoUrl').value.trim()||null,cover_url:el('kw32CoverUrl').value.trim()||null};if([payload.logo_url,payload.cover_url].some(x=>x&&!/^https:\/\//i.test(x)))throw Error('ใช้ลิงก์ HTTPS เท่านั้น');if(!payload.name)throw Error('กรุณากรอกชื่อร้าน');const result=st?await db.from('stores').update(payload).eq('id',st.id):await db.from('stores').insert({...payload,owner_id:u.id,store_type:el('kwOnlineType').value});if(result.error)throw result.error;await myStores();await refreshProducts();await setup();await homeStores();}catch(e){err(e);}finally{b.disabled=false;}};}
+el('kwStoreSetup').onclick=setup;
+const shortcuts=document.createElement('div');shortcuts.id='kw32Shortcuts';shortcuts.hidden=true;document.querySelector('.kw-hero').after(shortcuts);
+let homeEpoch=0;
+async function homeStores(){const seq=++homeEpoch;shortcuts.hidden=true;shortcuts.replaceChildren();try{const {data:{session}}=await db.auth.getSession();if(!session||seq!==homeEpoch)return;const u=session.user;const {data,error}=await db.from('stores').select('id,name,logo_url').eq('owner_id',u.id).order('created_at');if(error)throw error;if(seq!==homeEpoch||!data.length||localStorage.getItem('kw32_home_'+u.id)!=='1')return;const {data:cs,error:ce}=await db.from('conversations').select('id,store_id').eq('seller_id',u.id).not('store_id','is',null);if(ce)throw ce;for(const st of data){const ids=cs.filter(c=>c.store_id===st.id).map(c=>c.id);let n=0;if(ids.length){const r=await db.from('messages').select('id',{count:'exact',head:true}).in('conversation_id',ids).neq('sender_id',u.id).is('read_at',null);if(r.error)throw r.error;n=r.count||0;const nr=await db.from('kw_notifications').select('id',{count:'exact',head:true}).in('conversation_id',ids).neq('title','ข้อความใหม่').is('read_at',null);if(!nr.error)n+=nr.count||0;}if(seq!==homeEpoch)return;const b=document.createElement('button');b.className='kw32-shortcut';b.innerHTML=`<strong>${escapeHTML(st.name)}</strong><small>☆ ยังไม่มีข้อมูลรีวิว · ยอดขายยังไม่เชื่อม</small><small>แชตร้านค้า · ยังไม่ได้อ่าน ${n?`<span class="kw31-unread">${n}</span>`:0}</small>`;if(/^https:\/\//i.test(st.logo_url||'')){const im=document.createElement('img');im.src=st.logo_url;im.alt='';b.prepend(im);}b.onclick=()=>rooms(st.id);shortcuts.append(b);}shortcuts.hidden=false;}catch(e){if(seq===homeEpoch){shortcuts.hidden=true;shortcuts.replaceChildren();}}}
+const settings=document.createElement('button');settings.className='kw-action';settings.textContent='ตั้งค่าทางลัดร้านค้าหน้าแรก';el('kwStoreSetup').after(settings);settings.onclick=async()=>{try{const u=await userNow();const {count,error}=await db.from('stores').select('id',{count:'exact',head:true}).eq('owner_id',u.id);if(error)throw error;kwPanel('<h2>ตั้งค่าทางลัดร้านค้า</h2><label><input type="checkbox" id="kw32Toggle" style="width:auto;display:inline"> แสดงร้านค้าบนหน้าแรก</label><p>ทางลัดสำหรับตอบลูกค้าแต่ละร้าน</p>');const t=el('kw32Toggle');t.disabled=!count;t.checked=!!count&&localStorage.getItem('kw32_home_'+u.id)==='1';t.onchange=()=>{localStorage.setItem('kw32_home_'+u.id,t.checked?'1':'0');homeStores();};}catch(e){err(e);}};
+const mine=document.createElement('button');mine.className='kw-action';mine.textContent='สินค้าของฉัน';settings.after(mine);mine.onclick=async()=>{try{const u=await userNow();const list=products.filter(p=>p.sellerId===u.id&&!p.storeId);kwPanel(`<h2>สินค้าของฉัน</h2><p>ประกาศส่วนตัว ${list.length} รายการ</p><p class="kw-demo-note">ยอดขายจริงยังไม่เปิดใช้งาน</p><input id="kw32MineSearch" placeholder="ค้นหาสินค้าของฉัน"><div class="product-grid" id="kw32Mine"></div>`);function draw(){const root=el('kw32Mine');root.innerHTML=list.filter(p=>p.title.toLowerCase().includes(el('kw32MineSearch').value.toLowerCase())).map(createProductCardHTML).join('')||'ยังไม่มีสินค้า';bindProductCardEvents(root);root.querySelectorAll('[data-open-detail]').forEach(b=>b.addEventListener('click',()=>el('kwV3Panel').classList.remove('open')));}el('kw32MineSearch').oninput=draw;draw();}catch(e){err(e);}};
+homeStores();db.auth.onAuthStateChange(()=>{homeEpoch++;shortcuts.hidden=true;shortcuts.replaceChildren();setTimeout(homeStores,0);});window.addEventListener('focus',homeStores);chatPanel.querySelector('.kw-close').addEventListener('click',homeStores);
+
+const originalSellerProfile=openSellerProfile;openSellerProfile=function(id){if(products.some(p=>p.storeId===id)){storeView(id);return;}originalSellerProfile(id);};
+const offersButton=document.createElement('button');offersButton.className='kw-action';offersButton.textContent='ข้อเสนอราคา';mine.after(offersButton);
+async function offerList(){try{const u=await userNow();const {data,error}=await db.from('kw_offers').select('*').order('created_at',{ascending:false});if(error)throw error;kwPanel('<h2>ข้อเสนอราคา</h2><p class="kw-demo-note">ราคาที่ตกลงยังไม่ใช่คำสั่งซื้อหรือการชำระเงิน</p><div id="kwOffers"></div>');const root=el('kwOffers');for(const o of data){const d=document.createElement('div');d.className='kw31-card';d.innerHTML=`<strong>${escapeHTML(products.find(p=>p.id===o.product_id)?.title||'สินค้า')}</strong><p>฿${Number(o.amount).toLocaleString('th-TH')} · ${o.buyer_id===u.id?'ซื้อ':'ขาย'}</p><p>${({pending:'รอตอบกลับ',accepted:'ตกลงราคาแล้ว',rejected:'ปฏิเสธ',countered:'เสนอราคาใหม่'})[o.state]}</p>`;if(o.state==='pending'&&o.proposed_by!==u.id){for(const [action,label] of [['accepted','รับราคา'],['rejected','ปฏิเสธ'],['countered','เสนอกลับ']]){const b=document.createElement('button');b.className='btn btn-outline';b.textContent=label;b.onclick=async()=>{let amount=null;if(action==='countered'){const v=prompt('ราคาใหม่ (บาท)');if(v===null)return;amount=Number(v);if(!Number.isFinite(amount)||amount<=0)return err(Error('ราคาไม่ถูกต้อง'));}b.disabled=true;try{const {error}=await db.rpc('kw_offer_reply',{p_id:o.id,p_action:action,p_amount:amount});if(error)throw error;await offerList();}catch(e){err(e);}finally{b.disabled=false;}};d.append(b);}}root.append(d);}if(!data.length)root.textContent='ยังไม่มีข้อเสนอ';}catch(e){err(e);}}
+offersButton.onclick=offerList;offersButton.hidden=true;
+const bell=document.createElement('button');bell.className='btn btn-outline';bell.style.cssText='position:relative;color:#1683c4';bell.setAttribute('aria-label','การแจ้งเตือน');bell.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="kwNoticeCount" hidden style="position:absolute;right:-5px;top:-5px;background:#dc2626;color:white;border-radius:20px;padding:2px 5px;font-size:11px"></span>';document.querySelector('.header-actions').append(bell);
+let noticeSeq=0;
+async function refreshNotice(){const seq=++noticeSeq;const badge=el('kwNoticeCount');try{const {data:{session}}=await db.auth.getSession();if(!session){badge.hidden=true;return;}const r=await db.from('kw_notifications').select('id',{count:'exact',head:true}).is('read_at',null);if(seq!==noticeSeq)return;if(r.error)throw r.error;badge.textContent=r.count>99?'99+':r.count;badge.hidden=!r.count;}catch(e){badge.hidden=true;}}
+async function noticeList(){try{await userNow();const {data,error}=await db.from('kw_notifications').select('*').order('created_at',{ascending:false}).limit(100);if(error)throw error;kwPanel('<h2>การแจ้งเตือน</h2><button id="kwReadAll" class="btn btn-outline">อ่านทั้งหมด</button><div id="kwNoticeList"></div>');el('kwReadAll').onclick=async()=>{const r=await db.rpc('kw_notice_read',{p_id:null,p_room:null});if(r.error)return err(r.error);await refreshNotice();await noticeList();};for(const n of data){const b=document.createElement('button');b.className='kw31-row';b.innerHTML=`<span class="kw31-main"><strong>${escapeHTML(n.title)}</strong><small>${escapeHTML(n.body)}</small><small>${new Date(n.created_at).toLocaleString('th-TH')}</small></span>${n.read_at?'':'<span class="kw31-unread">ใหม่</span>'}`;b.onclick=async()=>{try{const r=await db.rpc('kw_notice_read',{p_id:n.id,p_room:null});if(r.error)throw r.error;el('kwV3Panel').classList.remove('open');const c=await db.from('conversations').select('*').eq('id',n.conversation_id).single();if(c.error)throw c.error;const u=await userNow();selectedStore=c.data.seller_id===u.id?c.data.store_id:null;await room(n.conversation_id);await refreshNotice();}catch(e){err(e);}};el('kwNoticeList').append(b);}if(!data.length)el('kwNoticeList').textContent='ยังไม่มีการแจ้งเตือน';}catch(e){err(e);}}
+bell.onclick=noticeList;
+async function drawOffers(id,epoch){const r=await db.from('kw_offers').select('*').eq('conversation_id',id).order('created_at');if(epoch!==chatEpoch)return;if(r.error){const d=document.createElement('p');d.textContent='โหลดข้อเสนอไม่ได้: '+r.error.message;history.append(d);return;}for(const o of r.data){const d=document.createElement('div');d.className='kw31-card';d.style.background='#f0f9ff';d.innerHTML=`<strong>ข้อเสนอราคา · ${escapeHTML(products.find(p=>p.id===o.product_id)?.title||'สินค้า')}</strong><p>฿${Number(o.amount).toLocaleString('th-TH')}</p><p>${({pending:'รอตอบกลับ',accepted:'ตกลงราคาแล้ว',rejected:'ปฏิเสธ',countered:'เสนอราคากลับ'})[o.state]}</p>`;if(o.state==='pending'&&o.proposed_by!==chatUser){for(const [action,label] of [['accepted','ยอมรับ'],['rejected','ปฏิเสธ'],['countered','เสนอราคากลับ']]){const b=document.createElement('button');b.className='btn btn-outline';b.textContent=label;b.onclick=async()=>{let amount=null;if(action==='countered'){const v=prompt('ราคาใหม่ (บาท)');if(v===null)return;amount=Number(v);if(!Number.isFinite(amount)||amount<=0)return err(Error('ราคาไม่ถูกต้อง'));}b.disabled=true;try{const r=await db.rpc('kw_offer_reply',{p_id:o.id,p_action:action,p_amount:amount});if(r.error)throw r.error;await messages(epoch);}catch(e){err(e);}finally{b.disabled=false;}};d.append(b);}}history.append(d);}if(chatPanel.classList.contains('open')){await db.rpc('kw_notice_read',{p_id:null,p_room:id});refreshNotice();}}
+setInterval(()=>{if(document.visibilityState==='visible'){refreshNotice();if(activeRoom&&chatPanel.classList.contains('open'))messages(chatEpoch);}},10000);db.auth.onAuthStateChange(()=>{noticeSeq++;el('kwNoticeCount').hidden=true;setTimeout(refreshNotice,0);});refreshNotice();
+
+async function makeOffer(p){try{const u=await userNow();if(u.id===p.sellerId)throw Error('ไม่สามารถเสนอราคาสินค้าตัวเอง');const v=prompt('เสนอราคา (บาท)',String(p.price));if(v===null)return;const amount=Number(v);if(!Number.isFinite(amount)||amount<=0)throw Error('ราคาไม่ถูกต้อง');const {error}=await db.rpc('kw_offer_create',{p_product:p.id,p_amount:amount});if(error)throw error;showToast('ส่งข้อเสนอแล้ว');await contact(p);await refreshNotice();}catch(e){err(e);}}
+const detailOnline=openProductDetail;openProductDetail=function(id){detailOnline(id);const p=products.find(x=>x.id===id);if(p){const b=document.createElement('button');b.className='btn btn-primary';b.style.cssText='flex:1;color:white!important';b.textContent='เสนอราคา';b.onclick=()=>makeOffer(p);el('contactSellerBtn').after(b);}if(p?.storeId){el('detailSellerBtn').textContent='ดูหน้าร้าน';el('contactSellerBtn').textContent='แชตกับร้านค้า';}};
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'||event==='SIGNED_IN'){stopChat();chatPanel.classList.remove('open');el('kwV3Panel').classList.remove('open');}setTimeout(myStores,0);});myStores();
+
+const demoMenu=document.createElement('section');demoMenu.innerHTML=`<div class="kw31-card" style="background:#38A9ED;color:white"><strong>กระเป๋าเงิน KWAENOI · ทดลอง</strong><p>ยอดเงินที่ถอนได้</p><h2 style="color:white">฿0.00</h2><p>เงินรอดำเนินการ ฿0.00</p><button class="btn btn-outline" id="kw3Withdraw">ถอนเงิน</button> <button class="btn btn-outline" id="kw3Wallet">ดูรายละเอียด</button></div><div id="kw3Menus"></div>`;panel.after(demoMenu);
+function preview(title,body){el('kwMenuPanel').classList.remove('open');kwPanel('<h2>'+title+'</h2><p class="kw-demo-note">แบบร่าง Alpha 3.3 · ยังไม่เชื่อมระบบจริง ไม่รับเงินหรือข้อมูลธนาคาร</p>'+body+'<button class="kw-action" id="kw3Back">กลับบัญชี</button>');el('kw3Back').onclick=()=>{el('kwV3Panel').classList.remove('open');el('kwMenuPanel').classList.add('open');};}
+el('kw3Withdraw').onclick=()=>preview('ถอนเงิน','<p>ยอดถอนได้ ฿0.00</p><p>บัญชีธนาคาร: ยังไม่เชื่อมผู้ให้บริการ</p><button disabled>ยืนยันถอนเงิน</button>');
+el('kw3Wallet').onclick=async()=>{let options='<option>บัญชีส่วนตัว</option>';try{const u=await userNow();const r=await db.from('stores').select('name').eq('owner_id',u.id);for(const st of r.data||[])options+='<option>'+escapeHTML(st.name)+'</option>';}catch(e){}preview('รายละเอียดกระเป๋าเงิน','<select>'+options+'</select><p>ยอดถอนได้ ฿0.00 · รอดำเนินการ ฿0.00</p><p>ประวัติรายรับ / ค่าธรรมเนียม / ถอนเงิน</p><p>ยังไม่มีข้อมูลการเงินจริง</p>');};
+const sections=[['คำสั่งซื้อของฉัน','<p>รอชำระ · รอจัดส่ง · กำลังจัดส่ง · สำเร็จ · ยกเลิก</p><p>ส่งภายใน 4 วัน เป้าหมายถึงผู้ซื้อ 7 วัน</p><p>เลขพัสดุ / นัดรับ / หลักฐานการจัดส่ง</p><p>ตรวจพัสดุวันที่ 3 และ 5 หลังส่ง หากยังไม่ถึงให้รอ เมื่อยืนยันส่งสำเร็จ แจ้งเตือนทุกวัน 3 วัน แล้วจึงยืนยันอัตโนมัติหากไม่มีข้อพิพาทค่ะ</p><p>หากแจ้งปัญหาให้หยุดนับและพักเงิน สิทธิ์คุ้มครอง 7 วันยังคงอยู่ค่ะ</p>'],['จองสินค้า','<p>เฉพาะร้านค้าที่เปิดรับจอง · 5 วัน · เตือนก่อนหมดเวลา 24 ชั่วโมงและ 1 ชั่วโมง</p>'],['คลังประกาศและโปรโมชั่น','<p>ตั้งวันเริ่มและสิ้นสุดประกาศ · เก็บเข้าคลัง · ลงใหม่ · คืนราคาปกติเมื่อหมดโปรโมชั่น</p>'],['คืนสินค้าและข้อพิพาท','<p>คุ้มครอง 7 วันตามเงื่อนไข แม้ยืนยันรับอัตโนมัติแล้วค่ะ</p><p>รับฟังปัญหา → ส่งรูปหรือวิดีโอ → เทียบประกาศเดิม → ติดต่อผู้ขาย → ตรวจสอบทั้งสองฝ่าย → คืนสินค้าและเงินเมื่อเข้าเงื่อนไข</p><p>หักยอดจากกระเป๋าผู้ขาย หากไม่พอบันทึกหนี้ติดลบ บริษัทสำรองจ่ายตามสิทธิ์ค่ะ</p><p>ส่งผิดโดยไม่ตั้งใจไม่ถือเป็นฉ้อโกงโดยอัตโนมัติค่ะ</p><label>อธิบายปัญหา<textarea placeholder="ตัวอย่างปัญหา"></textarea></label><label>หลักฐานตัวอย่าง<input type="file" accept="image/*,video/*"></label><button disabled>ส่งเรื่อง (ยังไม่เชื่อมระบบ)</button>'],['รีวิวและปลดล็อกร้านค้า','<p>รีวิวจากการซื้อขายจริง · ยอดขายสะสม 50 / 150 / 300</p><p>ประเมินเมื่อมี 50 รีวิว · รีวิวเชิงลบ 15% เตือนและชะลอการปลดล็อก</p>'],['จัดการโฆษณา','<p>วิดีโอแนวตั้ง 9:16 ในร้าน · แบนเนอร์หน้าแรกใต้สโลแกน · ตั้งเวลาโปรโมชั่น</p><p>เฉพาะ Member แสดงโฆษณาหน้าแรก ร้านค้าปกติโฆษณาในร้านตนเองได้ · หยุดโฆษณาก่อนหมดเวลาและคืนราคาปกติได้ · หน้าแรกแสดงตัวอย่างโฆษณาเท่านั้น ยังไม่มีระบบซื้อโฆษณาจริง</p>'],['ติดต่อเรา','<p>แชต AI · แชตเจ้าหน้าที่ · โทรบริษัท · แจ้งปัญหา · ติดตามเรื่องร้องเรียน · เสนอความคิดเห็น</p><p>ช่องทางจริงยังไม่เปิด</p>']];for(const [title,body] of sections){const b=document.createElement('button');b.className='kw31-row';b.textContent=title+' ›';b.onclick=()=>preview(title,body);el('kw3Menus').append(b);}
+
+
+const policyButton=document.createElement('button');policyButton.className='kw31-row';policyButton.textContent='นโยบายร้านค้าและการรับเงิน ›';el('kw3Menus').append(policyButton);
+policyButton.onclick=()=>preview('นโยบายร้านค้าและการรับเงิน',`<h3>ข้อควรอ่านก่อนเปิดร้านค้า</h3><ol><li>ค่าธรรมเนียมร้านค้าปกติ 7% หรือ Member 5% + 599 บาท/เดือน ของยอดขายสำเร็จ คิดรายเดือน หลังแคมเปญค่ะ</li><li>รับเงินเร็วหลังตรวจสอบการจัดส่ง เมื่อมีรีวิวจริง 50 รีวิวและคะแนนอย่างน้อย 4.4 ดาวค่ะ ช่วง 15.15 ร้านที่ยืนยันตัวตนแล้วได้รับยกเว้นเกณฑ์รีวิว</li><li>คะแนน 4.4–4.59 แจ้งเตือน ต่ำกว่า 4.4 พักเงินค่ะ</li><li>ยืนยันฉ้อโกง ระงับทันที ติดตาม 3 ครั้งและแจ้งเป็นลายลักษณ์อักษร ให้คืนเงินภายใน 5 วัน ดำเนินคดีตามหลักฐาน หากจงใจฉ้อโกงซ้ำอาจถูกระงับถาวรค่ะ</li><li>เมื่อชำระครบและได้รับอนุญาตให้กลับมาเปิดร้าน จะเริ่มนับคะแนนและรีวิวใหม่ 50 รีวิว เก็บประวัติเดิม และพักเงินระหว่างฟื้นฟูค่ะ</li><li>ลงข้อมูลตามจริง ระบุขนาดและตำหนิ ห้ามสินค้าปลอม อาหารและเครื่องดื่ม สัตว์เลี้ยง พระเครื่อง อาวุธ และสินค้าผิดกฎหมายค่ะ</li><li>รับฟังทั้งสองฝ่าย ตรวจสอบหลักฐาน และขอให้ตรวจสอบอีกครั้งได้ค่ะ</li><li>สินค้าตั้งแต่ 5,000 บาทพักเงินทุกกรณี วงเงินถอนล่วงหน้า 30,000 บาทต่อร้านแบบหมุนเวียน คืนวงเงินเมื่อออเดอร์ที่เกี่ยวข้องสิ้นสุดความเสี่ยง ไม่ใช่เพดานยอดขายค่ะ</li></ol><p>ผู้ขายทั่วไปพักเงินทุกออเดอร์ ค่าธรรมเนียม 10% หลังแคมเปญค่ะ</p><p>ยืนยันตัวตนก่อนเปิดร้าน: เลขบัตรและสแกนใบหน้าครั้งแรก ร้านถัดไปใช้ตัวตนเดิมที่ตรวจสอบแล้ว หากเปลี่ยนตัวตนต้องตรวจสอบใหม่ค่ะ</p><p>ตัวอย่างนโยบายเท่านั้น ยังไม่รับเลขบัตรหรือภาพใบหน้า ไม่เปิดรับเงินจริง และยังไม่มีระบบบันทึกการยอมรับเงื่อนไขฝั่งเซิร์ฟเวอร์ค่ะ</p>`);
+const aiDemo=document.createElement('button');aiDemo.className='kw31-row';aiDemo.textContent='KWAENOI AI · ตัวอย่างการสนทนา ›';el('kw3Menus').append(aiDemo);aiDemo.onclick=()=>preview('KWAENOI AI','<p>สวัสดีค่ะ ยินดีต้อนรับสู่KWAENOIนะคะ วันนี้มีอะไรให้ช่วยดูแลไหมคะ</p><p>ตัวอย่างคำตอบ: หากเงินยังถอนไม่ได้ กรุณาตรวจสอบสถานะคำสั่งซื้อก่อนนะคะ</p><p>นี่เป็นข้อความตัวอย่าง ไม่ใช่ AI ที่เชื่อมต่อจริงค่ะ</p>');
+const subGrid=document.createElement('div');subGrid.style.cssText='display:grid;grid-template-columns:1fr;gap:5px;margin:10px 0;background:#EAF7FF;padding:8px;border-radius:12px';el('kwBrowseSub').after(subGrid);
+const prevSub=window.kwSubRefresh;window.kwSubRefresh=()=>{prevSub();subGrid.replaceChildren();el('kwBrowseSub').style.display='none';if(!kwTax[filterState.category])return;for(const name of ['ทุกหมวดหมู่ย่อย',...kwTax[filterState.category]]){const b=document.createElement('button');b.className='btn btn-outline';b.textContent=name;b.style.cssText='padding:8px 10px;justify-content:space-between;text-align:left';b.textContent='◈  '+name+'  ›';b.onclick=()=>{el('kwBrowseSub').value=name==='ทุกหมวดหมู่ย่อย'?'':name;for(const tile of subGrid.children)tile.classList.toggle('btn-primary',tile===b);renderProducts();};subGrid.append(b);}};
+el('kwBrowseSub').style.display='none';window.kwSubRefresh();
+const inspectButton=document.createElement('button');inspectButton.className='btn btn-outline';inspectButton.textContent='ตรวจสอบถึงที่';inspectButton.style.color='#1683c4';bell.before(inspectButton);
+function inspectDemo(p){kwPanel('<h2>ตรวจสอบถึงที่</h2><p class="kw-demo-note">ทดลองเท่านั้น ยังไม่ส่งเจ้าหน้าที่ ไม่รับชำระเงิน</p><form id="kw3Inspect"><label>ประเภททรัพย์สิน<select id="kw3Kind"><option>รถยนต์</option><option>บ้านและอาคาร</option><option>ที่ดิน</option><option>สินค้าอื่น</option></select></label><label>สินค้าที่ต้องการตรวจ<input id="kw3Target" required></label><label>จังหวัด / อำเภอ<input required></label><label>รายละเอียด<textarea></textarea></label><p>ผู้ขายต้องยินยอมก่อนนัดหมาย · ค่าบริการและเดินทางรอประเมิน</p><button class="kw-action">ทดลองส่งคำขอ</button></form><p>สถานะนัดหมาย / รายงาน / ประวัติ: ยังไม่มีบริการจริง</p>');if(p){el('kw3Target').value=p.title;if(p.category==='RealEstate')el('kw3Kind').selectedIndex=p.subcategory==='ที่ดิน'?2:1;}el('kw3Inspect').onsubmit=e=>{e.preventDefault();kwPanel('<h2>ตัวอย่างคำขอตรวจสอบ</h2><p>รอผู้ขายยินยอม → ประเมินราคา → นัดหมาย → รายงานผล</p><p>ไม่ได้ส่งหรือบันทึกคำขอจริง</p>');};}
+inspectButton.onclick=()=>inspectDemo();const prevDetail3=openProductDetail;openProductDetail=function(id){prevDetail3(id);const p=products.find(x=>x.id===id);if(!p)return;if(['Cars and vehicles','RealEstate'].includes(p.category)){const b=document.createElement('button');b.className='btn btn-outline';b.textContent='ขอตรวจสอบถึงที่';b.onclick=()=>inspectDemo(p);el('contactSellerBtn').parentElement.after(b);}};
+const ads=document.createElement('section');ads.style.cssText='margin:12px 0';ads.innerHTML='<small>โปรโมชั่นจากร้านค้า Member · ตัวอย่าง</small><div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px" id="kw3Ads"></div>';document.querySelector('.kw-hero').after(ads);for(const [title,desc] of [['ร้านโมเดลและของสะสม','พบของสะสมชิ้นโปรด'],['ร้านอุปกรณ์การช่าง','เครื่องมือสำหรับทุกงาน'],['ร้านแฟชั่น','ค้นหาสไตล์ของคุณ']]){const b=document.createElement('button');b.style.cssText='flex:0 0 90%;scroll-snap-align:start;background:linear-gradient(120deg,#0369a1,#38a9ed);color:white;border:0;border-radius:16px;padding:24px 12px;text-align:left';b.innerHTML='<strong>'+title+'</strong><p>'+desc+'</p><small>ตัวอย่างโฆษณา ›</small>';b.onclick=()=>preview('ตัวอย่างโฆษณาร้านค้า','<p>'+title+'</p><p>ยังไม่ได้เชื่อมร้านค้าจริง</p>');el('kw3Ads').append(b);}
+
+const campaign=document.createElement('section');
+campaign.id='kwCampaignMini';
+campaign.style.cssText='background:#e0f2fe;color:#075985;border:1px solid #bae6fd;border-radius:11px;padding:8px 11px;margin:8px 0 14px;font-size:12px;';
+campaign.innerHTML='<div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><div style="min-width:0"><strong style="font-size:13px">🎉 KWAENOI 15.15</strong><div style="font-size:11px">ลดสินค้า 15% · ค่าส่ง 15 บาท · ฟรีค่าธรรมเนียม 10 วัน</div><small id="kwCampaignMessage" style="font-size:10px"></small></div><button type="button" id="kwCampaignTerms" style="flex-shrink:0;background:white;color:#075985;border:1px solid #bae6fd;border-radius:9px;padding:6px 9px;font-size:11px">ดูสิทธิ์ ›</button></div><details style="margin-top:3px"><summary style="font-size:10px;color:#64748b">ทดสอบสถานะแคมเปญ</summary><select id="kwCampaignDay" aria-label="ทดสอบวันแคมเปญ" style="font-size:11px;max-width:100%;margin-top:5px"><option value="1">วันที่ 1–7</option><option value="8">วันที่ 8</option><option value="9">วันที่ 9</option><option value="10">วันที่ 10</option><option value="11">วันที่ 11 (สิ้นสุด)</option><option value="0">งบส่วนลดหมดก่อนกำหนด</option></select></details>';
+// The Member store banner stays prominent; the campaign is a smaller strip below it.
+const memberAds=document.getElementById('kw3Ads')?.parentElement;
+(memberAds||document.querySelector('.kw-hero')).after(campaign);
+const campaignMessage=()=>{const day=el('kwCampaignDay').value;campaign.style.display=day==='11'?'none':'';el('kwCampaignMessage').textContent=({'1':'ช้อปคุ้ม ขายฟรี!','8':'เหลืออีก 3 วัน!','9':'พรุ่งนี้วันสุดท้าย!','10':'LAST DAY — ช้อปเลย!','11':'สิ้นสุดแคมเปญแล้ว (จริงจะซ่อนป้ายนี้)','0':'สิทธิ์ส่วนลดหมดแล้ว แต่ยังฟรีค่าธรรมเนียมจนครบ 10 วัน'})[day];};el('kwCampaignDay').onchange=campaignMessage;campaignMessage();el('kwCampaignTerms').onclick=()=>preview('KWAENOI 15.15','<p>10 วันเท่านั้น ไม่ต่อเวลาแม้งบเหลือ ผู้ขายทั่วไปและร้านค้าเข้าร่วมได้ ไม่จำกัดออเดอร์ต่อร้านค่ะ</p><p>งบส่วนลดหลัก 10,000 บาท หยุดรับสิทธิ์ใหม่เมื่อเต็ม สำรอง 1,000 บาทเฉพาะรายการที่กำลังดำเนินการ รวมไม่เกิน 11,000 บาทค่ะ</p><p>ฟรีค่าธรรมเนียมตลอด 10 วัน แม้งบส่วนลดหมด วันที่ 11 กลับสู่ 10% / 7% / 5% (Member 599 บาท/เดือน) และรักษาสิทธิ์ที่อนุมัติแล้วค่ะ</p><p>ยังไม่เปิดรับสิทธิ์จริง วิธีจัดสรรส่วนลดและค่าส่งจริงยังรอสรุปค่ะ</p>');
+const stance=document.createElement('p');stance.style.cssText='text-align:center;color:#0369a1;font-weight:bold';stance.textContent='ซื้อขายง่าย ปลอดภัย สบายใจ';document.querySelector('.kw-hero').append(stance);
+document.getElementById('myProfileBtn').style.display='none';document.getElementById('kwSell').onclick=()=>document.getElementById('myProfileBtn').click();document.querySelector('#kwSell b').innerHTML=kwIcon('user');document.querySelector('#kwAccount b').innerHTML=kwIcon('home');document.querySelector('.policy-bar').style.display='none';
+const rules=document.createElement('button');rules.className='kw31-row';rules.textContent='ข้อควรอ่านก่อนเปิดร้านค้า (8 ข้อ) ›';rules.onclick=()=>policyButton.click();el('kw3Menus').append(rules);
+})();
+</script>
+
+<script>(function(){const photoMap={"all": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=240&q=75", "Cars and vehicles": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=240&q=75", "Mobile phones and electronics": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=240&q=75", "Clothing": "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=240&q=75", "Shoes": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=240&q=75", "Tools and mechanical equipment": "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=240&q=75", "Home decoration and furniture": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=240&q=75"};function refresh(){document.querySelectorAll('#categoriesGrid .cat-card').forEach(card=>{const label=card.querySelector('.cat-name')?.textContent?.trim();const category=CATEGORIES.find(c=>c.name===label);const icon=card.querySelector('.cat-icon');if(category&&icon&&!icon.querySelector('img')){icon.replaceChildren();const img=document.createElement('img');img.alt=category.name;img.loading='eager';img.decoding='async';img.onerror=function(){this.onerror=null;this.remove();icon.textContent=category.icon||'📦';icon.setAttribute('aria-label',category.name);};if(photoMap[category.id]){img.src=photoMap[category.id];icon.append(img);}else{icon.textContent=category.icon||'📦';}}});}const root=document.getElementById('categoriesGrid');if(root){new MutationObserver(refresh).observe(root,{childList:true});refresh();}})();</script></body>
+</html>
